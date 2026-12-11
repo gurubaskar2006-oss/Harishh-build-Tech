@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { ScrollSequenceCanvas } from "@/components/ui/ScrollSequenceCanvas";
 import { Button } from "@/components/ui/Button";
 import { heroContent } from "@/config/content";
@@ -52,11 +52,6 @@ export function HeroSection() {
   const currentStage =
     [...SEQUENCES.hero.stages].reverse().find((s) => progress >= s.threshold) ??
     SEQUENCES.hero.stages[0];
-
-  const currentFrame = Math.min(
-    SEQUENCES.hero.frameCount,
-    Math.max(1, Math.round(progress * (SEQUENCES.hero.frameCount - 1)) + 1)
-  );
 
   return (
     <section aria-label="Hero — From Blueprint to Reality" className="relative w-full">
@@ -120,11 +115,8 @@ export function HeroSection() {
 
         {/* Floating Glass Scroll-Sequence Stage Indicator */}
         <div className="glass-dark-elevated glass-specular relative w-full max-w-xs rounded-2xl p-4 sm:p-5">
-          <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.16em] uppercase text-ivory/70">
+          <div className="font-mono text-[10px] tracking-[0.16em] uppercase text-ivory/70">
             <span>Scroll Transformation</span>
-            <span className="tabular-nums text-bronze">
-              {String(currentFrame).padStart(2, "0")} / {SEQUENCES.hero.frameCount}
-            </span>
           </div>
 
           <div className="mt-2 font-sans text-sm font-medium text-soft-white">
@@ -136,11 +128,6 @@ export function HeroSection() {
               className="h-full rounded-full bg-bronze transition-[width] duration-75"
               style={{ width: `${Math.max(4, Math.round(progress * 100))}%` }}
             />
-          </div>
-
-          <div className="mt-3 flex items-center gap-2 font-mono text-[10px] tracking-[0.14em] uppercase text-ivory/65">
-            <ArrowDown className="h-3 w-3 text-bronze" aria-hidden="true" />
-            <span>Scroll to transform blueprint</span>
           </div>
         </div>
       </div>

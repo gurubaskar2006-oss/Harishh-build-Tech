@@ -62,7 +62,7 @@ export const missionVisionContent = {
 };
 
 export const interiorShowcaseContent = {
-  label: "03 / INTERIOR WORKS & FINISHING",
+  label: "04 / INTERIOR WORKS & FINISHING",
   heading: "Interiors Built for Daily Comfort and Craft.",
   description:
     "From modular kitchens and custom TV units to living room furnishing, false ceilings, tiling, and space optimization—our finishing teams bring clarity and warmth to residential interiors.",
@@ -83,7 +83,7 @@ export const interiorShowcaseContent = {
 };
 
 export const exteriorShowcaseContent = {
-  label: "04 / EXTERIOR WORKS & ELEVATIONS",
+  label: "05 / EXTERIOR WORKS & ELEVATIONS",
   heading: "Elevations Engineered for Presence and Weather.",
   description:
     "Residential and commercial elevations combining RCC structural clarity with stone cladding, vertical gardens, pergola structures, compound walls, and protective exterior coatings.",
@@ -136,7 +136,7 @@ export const constructionPlanningContent = {
 };
 
 export const waterproofingDivisionContent = {
-  label: "05 / SPECIALIST WATERPROOFING DIVISION",
+  label: "03 / SPECIALIST WATERPROOFING DIVISION",
   heading: "Protecting Structures From Foundation to Terrace.",
   description:
     "Waterproofing keeps buildings in sound condition for years. Our specialist division serves both new constructions and aging residential, institutional, and industrial structures.",
@@ -318,7 +318,7 @@ export const contactSectionContent = {
 };
 
 export const aboutPageContent = {
-  label: "ABOUT HARISHH BUILD TECH",
+  label: "01 / ABOUT HARISHH BUILD TECH",
   heading: "Building Strength. Delivering Trust. Since 2001.",
   intro:
     "HARISHH BUILD TECH is a leading Civil Engineering, Building Construction, and Specialist Waterproofing company based in Dindigul, Tamil Nadu, established in 2001.",

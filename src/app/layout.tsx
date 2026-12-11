@@ -105,6 +105,11 @@ export default function RootLayout({
       addressRegion: "Tamil Nadu",
       addressCountry: "IN",
     },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: 10.3615405,
+      longitude: 77.9813041,
+    },
   };
 
   const websiteJsonLd = {

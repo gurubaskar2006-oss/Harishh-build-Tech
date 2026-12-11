@@ -16,7 +16,7 @@ export const contactConfig: ContactConfig = {
   fullAddress:
     "No. 7A, MP Illam, Near Venkateshwara Lodge, Head Post Office Road, Dindigul – 624001, Tamil Nadu, India",
   googleMapsUrl:
-    "https://www.google.com/maps/search/?api=1&query=No.+7A+MP+Illam+Near+Venkateshwara+Lodge+Head+Post+Office+Road+Dindigul+624001+Tamil+Nadu+India",
+    "https://www.google.com/maps/place/10%C2%B021'41.6%22N+77%C2%B058'52.7%22E/@10.3615405,77.9813041,17z/data=!3m1!4b1!4m4!3m3!8m2!3d10.3615405!4d77.9813041?entry=ttu",
   socialLinks: {
     instagram: null,
     linkedin: null,

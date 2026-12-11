@@ -36,17 +36,26 @@ export function ProjectEnquiryForm() {
   );
   const [copied, setCopied] = useState(false);
 
+  const updateField = <K extends keyof EnquiryPayload>(
+    field: K,
+    value: EnquiryPayload[K]
+  ) => {
+    setFormData((prev) => ({ ...prev, [field]: value }));
+    if (validationError) setValidationError(null);
+    if (preparedEnquiry) setPreparedEnquiry(null);
+  };
+
   const validate = (): boolean => {
     if (!formData.name.trim()) {
       setValidationError("Please enter your name.");
       return false;
     }
-    if (!formData.email.trim() || !formData.email.includes("@")) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
       setValidationError("Please enter a valid email address.");
       return false;
     }
-    if (!formData.phone.trim()) {
-      setValidationError("Please enter a contact phone number.");
+    if (formData.phone.replace(/\D/g, "").length < 7) {
+      setValidationError("Please enter a valid contact phone number.");
       return false;
     }
     if (!formData.location.trim()) {
@@ -104,9 +113,7 @@ export function ProjectEnquiryForm() {
               type="text"
               required
               value={formData.name}
-              onChange={(e) =>
-                setFormData((prev) => ({ ...prev, name: e.target.value }))
-              }
+              onChange={(e) => updateField("name", e.target.value)}
               placeholder="Your full name"
               className="glass-input mt-2 w-full rounded-xl px-3.5 py-2.5 text-sm"
             />
@@ -125,9 +132,7 @@ export function ProjectEnquiryForm() {
               type="email"
               required
               value={formData.email}
-              onChange={(e) =>
-                setFormData((prev) => ({ ...prev, email: e.target.value }))
-              }
+              onChange={(e) => updateField("email", e.target.value)}
               placeholder="you@example.com"
               className="glass-input mt-2 w-full rounded-xl px-3.5 py-2.5 text-sm"
             />
@@ -148,9 +153,7 @@ export function ProjectEnquiryForm() {
               type="tel"
               required
               value={formData.phone}
-              onChange={(e) =>
-                setFormData((prev) => ({ ...prev, phone: e.target.value }))
-              }
+              onChange={(e) => updateField("phone", e.target.value)}
               placeholder="+91 98XXX XXXXX"
               className="glass-input mt-2 w-full rounded-xl px-3.5 py-2.5 text-sm"
             />
@@ -167,9 +170,7 @@ export function ProjectEnquiryForm() {
               id="enquiry-type"
               name="projectType"
               value={formData.projectType}
-              onChange={(e) =>
-                setFormData((prev) => ({ ...prev, projectType: e.target.value }))
-              }
+              onChange={(e) => updateField("projectType", e.target.value)}
               className="glass-input mt-2 w-full rounded-xl px-3.5 py-2.5 text-sm"
             >
               {PROJECT_TYPES.map((type) => (
@@ -194,9 +195,7 @@ export function ProjectEnquiryForm() {
             type="text"
             required
             value={formData.location}
-            onChange={(e) =>
-              setFormData((prev) => ({ ...prev, location: e.target.value }))
-            }
+            onChange={(e) => updateField("location", e.target.value)}
             placeholder="Dindigul, Coimbatore, Tiruppur, or site location"
             className="glass-input mt-2 w-full rounded-xl px-3.5 py-2.5 text-sm"
           />
@@ -215,9 +214,7 @@ export function ProjectEnquiryForm() {
             rows={4}
             required
             value={formData.description}
-            onChange={(e) =>
-              setFormData((prev) => ({ ...prev, description: e.target.value }))
-            }
+            onChange={(e) => updateField("description", e.target.value)}
             placeholder="Share your scope (construction, waterproofing, industrial flooring, interiors, or renovation) and site details."
             className="glass-input mt-2 w-full rounded-xl px-3.5 py-2.5 text-sm"
           />
