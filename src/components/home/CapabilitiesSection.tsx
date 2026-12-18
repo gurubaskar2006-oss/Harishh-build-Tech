@@ -20,8 +20,8 @@ export function CapabilitiesSection() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="flex flex-col justify-between gap-6 border-b border-navy/12 pb-10 lg:flex-row lg:items-end">
           <div>
-            <div className="font-mono text-[11px] tracking-[0.2em] uppercase text-arch-blue">
-              02 / CIVIL ENGINEERING &amp; CONSTRUCTION DIVISION
+            <div className="font-sans text-[11px] font-semibold tracking-[0.18em] uppercase text-arch-blue">
+              CIVIL ENGINEERING &amp; CONSTRUCTION DIVISION
             </div>
             <h2 className="mt-3 font-display text-4xl leading-[1.06] font-normal tracking-tight text-navy sm:text-5xl">
               Complete Civil, Structural &amp; Turnkey Capabilities.
@@ -49,8 +49,8 @@ export function CapabilitiesSection() {
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                 />
-                <div className="glass-dark absolute left-3 top-3 rounded-full px-3 py-1 font-mono text-[10px] tracking-[0.16em] uppercase text-bronze">
-                  {civilLead.code} / {civilLead.shortTitle}
+                <div className="glass-dark absolute left-3 top-3 rounded-full px-3 py-1 font-sans text-[10px] font-semibold tracking-[0.14em] uppercase text-bronze">
+                  {civilLead.shortTitle}
                 </div>
               </div>
 
@@ -70,7 +70,7 @@ export function CapabilitiesSection() {
               </div>
             </div>
 
-            <div className="mx-2 mt-6 border-t border-navy/10 pt-4 font-mono text-[11px] tracking-[0.15em] uppercase text-arch-blue group-hover:text-navy">
+            <div className="mx-2 mt-6 border-t border-navy/10 pt-4 font-sans font-semibold text-[11px] tracking-[0.15em] uppercase text-arch-blue group-hover:text-navy">
               Explore {civilLead.shortTitle} &rarr;
             </div>
           </Link>
@@ -84,14 +84,9 @@ export function CapabilitiesSection() {
                 className="group flex flex-col justify-between gap-4 py-6 transition-colors hover:bg-soft-white/55 sm:flex-row sm:items-center sm:px-5"
               >
                 <div className="max-w-xl">
-                  <div className="flex items-center gap-3">
-                    <span className="font-mono text-xs tracking-[0.18em] text-bronze">
-                      {service.code}
-                    </span>
-                    <h3 className="font-display text-2xl text-navy sm:text-3xl">
-                      {service.title}
-                    </h3>
-                  </div>
+                  <h3 className="font-display text-2xl text-navy sm:text-3xl">
+                    {service.title}
+                  </h3>
                   <p className="mt-2 text-sm leading-relaxed text-blueprint/80">
                     {service.summary}
                   </p>

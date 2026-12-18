@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { PageBanner } from "@/components/ui/PageBanner";
 import { Button } from "@/components/ui/Button";
 import { getProjectBySlug, portfolioProjects } from "@/config/projects";
+import { Platinum3DViewer } from "@/components/home/Platinum3DViewer";
 
 export function generateStaticParams() {
   return portfolioProjects.map((project) => ({
@@ -45,7 +46,7 @@ export default async function ProjectDetailPage({
   return (
     <>
       <PageBanner
-        eyebrow={`${project.code} / ${project.category}`}
+        eyebrow={`${project.category} • ${project.discipline}`}
         title={project.title}
         description={project.summary}
       />
@@ -54,24 +55,31 @@ export default async function ProjectDetailPage({
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
           <Link
             href="/projects"
-            className="mb-8 inline-flex items-center gap-2 font-mono text-xs tracking-[0.15em] uppercase text-arch-blue hover:text-bronze"
+            className="mb-8 inline-flex items-center gap-2 font-sans font-semibold text-xs tracking-[0.15em] uppercase text-arch-blue hover:text-bronze"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Back to All Projects</span>
           </Link>
 
-          {/* Primary Project Photograph */}
-          <div className="glass-light rounded-3xl p-2.5">
-            <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-navy">
-              <Image
-                src={project.coverImage}
-                alt={`${project.title} — ${project.location} by HARISHH BUILD TECH`}
-                fill
-                sizes="100vw"
-                className="object-cover"
-              />
+          {/* Primary Project Showcase: 360° 3D Model for Platinum, Photography otherwise */}
+          {project.category === "Platinum" ? (
+            <Platinum3DViewer
+              buildingId={project.platinumModelId ?? "platinum-01"}
+              hideSelector
+            />
+          ) : (
+            <div className="glass-light rounded-3xl p-2.5">
+              <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-navy">
+                <Image
+                  src={project.coverImage}
+                  alt={`${project.title} — ${project.location} by HARISHH BUILD TECH`}
+                  fill
+                  sizes="100vw"
+                  className="object-cover"
+                />
+              </div>
             </div>
-          </div>
+          )}
 
           {/* Before & After Comparison if supplied */}
           {project.beforeAfter ? (
@@ -86,7 +94,7 @@ export default async function ProjectDetailPage({
                     className="object-cover"
                   />
                 </div>
-                <div className="mt-2.5 px-2 font-mono text-[10px] tracking-[0.16em] uppercase text-blueprint">
+                <div className="mt-2.5 px-2 font-sans font-semibold text-[10px] tracking-[0.16em] uppercase text-blueprint">
                   Before Treatment
                 </div>
               </div>
@@ -100,7 +108,7 @@ export default async function ProjectDetailPage({
                     className="object-cover"
                   />
                 </div>
-                <div className="mt-2.5 px-2 font-mono text-[10px] tracking-[0.16em] uppercase text-bronze">
+                <div className="mt-2.5 px-2 font-sans font-semibold text-[10px] tracking-[0.16em] uppercase text-bronze">
                   After Treatment
                 </div>
               </div>
@@ -110,7 +118,7 @@ export default async function ProjectDetailPage({
           {/* Project Narrative & Scope */}
           <div className="mt-12 grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <div className="font-mono text-[11px] tracking-[0.18em] uppercase text-bronze">
+              <div className="font-sans font-semibold text-[11px] tracking-[0.18em] uppercase text-bronze">
                 {project.category} &bull; {project.location}
               </div>
               <h2 className="mt-3 font-display text-3xl text-navy sm:text-4xl">
@@ -121,7 +129,7 @@ export default async function ProjectDetailPage({
               </p>
 
               <div className="mt-8 border-t border-navy/12 pt-6">
-                <h3 className="font-mono text-[11px] tracking-[0.18em] uppercase text-arch-blue">
+                <h3 className="font-sans font-semibold text-[11px] tracking-[0.18em] uppercase text-arch-blue">
                   Executed Scope
                 </h3>
                 <ul className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -143,26 +151,26 @@ export default async function ProjectDetailPage({
 
             <div className="space-y-6 lg:col-span-5">
               <div className="glass-ivory rounded-3xl p-6">
-                <div className="font-mono text-[11px] tracking-[0.18em] uppercase text-bronze">
+                <div className="font-sans font-semibold text-[11px] tracking-[0.18em] uppercase text-bronze">
                   Project Reference
                 </div>
                 <dl className="mt-4 space-y-3 text-sm">
                   <div>
-                    <dt className="font-mono text-[10px] tracking-[0.14em] uppercase text-blueprint/70">
+                    <dt className="font-sans font-semibold text-[10px] tracking-[0.14em] uppercase text-blueprint/70">
                       Location
                     </dt>
                     <dd className="mt-0.5 text-navy">{project.location}</dd>
                   </div>
                   {project.clientReference ? (
                     <div>
-                      <dt className="font-mono text-[10px] tracking-[0.14em] uppercase text-blueprint/70">
+                      <dt className="font-sans font-semibold text-[10px] tracking-[0.14em] uppercase text-blueprint/70">
                         Client / Site Reference
                       </dt>
                       <dd className="mt-0.5 text-navy">{project.clientReference}</dd>
                     </div>
                   ) : null}
                   <div>
-                    <dt className="font-mono text-[10px] tracking-[0.14em] uppercase text-blueprint/70">
+                    <dt className="font-sans font-semibold text-[10px] tracking-[0.14em] uppercase text-blueprint/70">
                       Source Record
                     </dt>
                     <dd className="mt-0.5 text-navy">{project.sourceProfile}</dd>
@@ -206,7 +214,7 @@ export default async function ProjectDetailPage({
                 href={`/projects/${item.slug}`}
                 className="glass-light group rounded-2xl p-6 transition-all hover:-translate-y-0.5 hover:border-bronze/60"
               >
-                <div className="font-mono text-[10px] tracking-[0.16em] uppercase text-bronze">
+                <div className="font-sans font-semibold text-[10px] tracking-[0.16em] uppercase text-bronze">
                   {item.category} &bull; {item.location}
                 </div>
                 <h3 className="mt-2 font-display text-2xl text-navy group-hover:text-bronze">

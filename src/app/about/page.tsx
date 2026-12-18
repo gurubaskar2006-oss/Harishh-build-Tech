@@ -9,6 +9,7 @@ import {
   processStages,
 } from "@/config/content";
 import { ClientReferencesSection } from "@/components/home/ClientReferencesSection";
+import { ProfessionalMembershipsSection } from "@/components/home/ProfessionalMembershipsSection";
 
 export const metadata: Metadata = {
   title: "About | HARISHH BUILD TECH",
@@ -41,7 +42,7 @@ export default function AboutPage() {
                   />
                 </div>
               </div>
-              <p className="mt-3 font-mono text-[10px] tracking-[0.16em] uppercase text-blueprint/75">
+              <p className="mt-3 font-sans font-semibold text-[10px] tracking-[0.16em] uppercase text-blueprint/75">
                 Chettinayakanpatti Building — HARISHH BUILD TECH
               </p>
             </div>
@@ -66,7 +67,7 @@ export default function AboutPage() {
           {/* Official Mission & Vision */}
           <div className="mt-16 grid gap-6 border-t border-navy/12 pt-12 md:grid-cols-2">
             <div className="glass-ivory rounded-3xl p-8">
-              <div className="font-mono text-[10px] tracking-[0.18em] uppercase text-bronze">
+              <div className="font-sans font-semibold text-[10px] tracking-[0.18em] uppercase text-bronze">
                 {missionVisionContent.mission.title}
               </div>
               <p className="mt-3 font-display text-2xl leading-snug text-navy sm:text-3xl">
@@ -74,7 +75,7 @@ export default function AboutPage() {
               </p>
             </div>
             <div className="glass-ivory rounded-3xl p-8">
-              <div className="font-mono text-[10px] tracking-[0.18em] uppercase text-bronze">
+              <div className="font-sans font-semibold text-[10px] tracking-[0.18em] uppercase text-bronze">
                 {missionVisionContent.vision.title}
               </div>
               <p className="mt-3 font-display text-2xl leading-snug text-navy sm:text-3xl">
@@ -85,10 +86,12 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <ProfessionalMembershipsSection />
+
       <section className="border-b border-navy/10 bg-ivory py-16 text-navy lg:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
           <div className="max-w-2xl">
-            <div className="font-mono text-[11px] tracking-[0.2em] uppercase text-arch-blue">
+            <div className="font-sans font-semibold text-[11px] tracking-[0.2em] uppercase text-arch-blue">
               OUR PROCESS
             </div>
             <h2 className="mt-3 font-display text-4xl text-navy">
@@ -102,10 +105,7 @@ export default function AboutPage() {
                 key={stage.number}
                 className="glass-light rounded-2xl p-6"
               >
-                <div className="font-mono text-xs tracking-[0.18em] text-bronze">
-                  {stage.number}
-                </div>
-                <h3 className="mt-3 font-display text-2xl text-navy">
+                <h3 className="font-display text-2xl text-navy">
                   {stage.title}
                 </h3>
                 <p className="mt-2 text-xs leading-relaxed text-blueprint/85">

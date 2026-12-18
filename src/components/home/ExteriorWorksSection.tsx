@@ -66,13 +66,13 @@ export function ExteriorWorksSection() {
               </div>
 
               <div className="glass-dark-elevated absolute bottom-5 left-5 right-5 z-20 flex items-center justify-between gap-4 rounded-xl px-4 py-2.5 sm:bottom-6 sm:left-6 sm:right-auto sm:min-w-[240px]">
-                <span className="font-mono text-[10px] tracking-[0.16em] uppercase text-soft-white">
+                <span className="font-sans font-semibold text-[10px] tracking-[0.16em] uppercase text-soft-white">
                   {currentStage.label}
                 </span>
               </div>
             </div>
 
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 px-1 font-mono text-[10px] tracking-[0.15em] uppercase text-muted-grey">
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 px-1 font-sans font-semibold text-[10px] tracking-[0.15em] uppercase text-muted-grey">
               <span>Illustrative Exterior Elevation Study</span>
               <span>Stacked Stone &bull; Timber Cladding &bull; Dusk Illumination</span>
             </div>
@@ -81,10 +81,10 @@ export function ExteriorWorksSection() {
           {/* Right Floating Dark Glass Panel */}
           <div className="glass-dark-elevated glass-specular relative order-1 rounded-3xl p-6 sm:p-8 lg:order-2 lg:col-span-5">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[11px] tracking-[0.2em] uppercase text-bronze">
+              <span className="font-sans font-semibold text-[11px] tracking-[0.2em] uppercase text-bronze">
                 {exteriorShowcaseContent.label}
               </span>
-              <span className="rounded-full border border-ivory/15 bg-navy/60 px-3 py-1 font-mono text-[10px] tracking-[0.14em] uppercase text-ivory/80">
+              <span className="rounded-full border border-ivory/15 bg-navy/60 px-3 py-1 font-sans font-semibold text-[10px] tracking-[0.14em] uppercase text-ivory/80">
                 Scroll Sequence
               </span>
             </div>
@@ -98,7 +98,7 @@ export function ExteriorWorksSection() {
             </p>
 
             <div className="mt-6 border-t border-ivory/15 pt-5">
-              <div className="font-mono text-[10px] tracking-[0.18em] uppercase text-bronze">
+              <div className="font-sans font-semibold text-[10px] tracking-[0.18em] uppercase text-bronze">
                 Exterior Scope
               </div>
               <ul className="mt-3 grid grid-cols-1 gap-x-4 gap-y-2 text-xs text-ivory/90 sm:grid-cols-2 sm:text-sm">

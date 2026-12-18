@@ -8,7 +8,7 @@ export function WhyChooseUsSection() {
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="max-w-2xl">
-          <div className="font-mono text-[11px] tracking-[0.2em] uppercase text-arch-blue">
+          <div className="font-sans font-semibold text-[11px] tracking-[0.2em] uppercase text-arch-blue">
             {whyChooseUsContent.label}
           </div>
           <h2 className="mt-4 font-display text-4xl leading-[1.06] font-normal tracking-tight text-navy sm:text-5xl">
@@ -20,11 +20,8 @@ export function WhyChooseUsSection() {
         </div>
 
         <div className="mt-14 grid gap-x-10 gap-y-10 border-t border-navy/12 pt-12 sm:grid-cols-2 lg:grid-cols-3">
-          {whyChooseUsContent.reasons.map((reason, index) => (
+          {whyChooseUsContent.reasons.map((reason) => (
             <div key={reason.title} className="space-y-3">
-              <div className="font-mono text-xs tracking-[0.18em] text-bronze">
-                0{index + 1}
-              </div>
               <h3 className="font-display text-2xl text-navy">{reason.title}</h3>
               <p className="text-sm leading-relaxed text-blueprint/80">
                 {reason.description}

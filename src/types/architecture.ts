@@ -16,7 +16,9 @@ export type ServiceDivision =
   | "Specialist Waterproofing Services"
   | "Architectural & Interior Showcase";
 
-export type ProjectCategory =
+export type ProjectCategory = "Silver" | "Gold" | "Platinum" | "Waterproofing";
+
+export type ProjectDiscipline =
   | "Residential"
   | "Commercial"
   | "Industrial"
@@ -79,6 +81,7 @@ export interface PortfolioProject {
   code: string;
   title: string;
   category: ProjectCategory;
+  discipline: ProjectDiscipline;
   location: string;
   clientReference?: string;
   sourceProfile: "Civil Profile" | "Waterproofing Profile";
@@ -87,6 +90,7 @@ export interface PortfolioProject {
   scopeHighlights: string[];
   coverImage: string;
   secondaryImage?: string;
+  platinumModelId?: string;
   beforeAfter?: {
     beforeImage: string;
     afterImage: string;

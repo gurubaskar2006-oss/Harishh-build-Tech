@@ -11,7 +11,7 @@ export function PageBanner({ eyebrow, title, description }: PageBannerProps) {
         <div className="max-w-3xl">
           <div className="flex items-center gap-3">
             <span className="h-px w-8 bg-bronze" aria-hidden="true" />
-            <span className="font-mono text-[11px] tracking-[0.2em] uppercase text-bronze">
+            <span className="font-sans font-semibold text-[11px] tracking-[0.2em] uppercase text-bronze">
               {eyebrow}
             </span>
           </div>

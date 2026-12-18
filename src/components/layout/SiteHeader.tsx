@@ -74,36 +74,19 @@ export function SiteHeader() {
           scrolled ? "glass-dark-elevated" : "glass-dark"
         }`}
       >
-        {/* Brand Monogram + Wordmark */}
+        {/* Brand Logo (exact vector & typography from HBT LOGO v1) */}
         <Link
           href="/"
-          className="group inline-flex items-center gap-3 focus-visible:outline-bronze"
+          className="group inline-flex items-center focus-visible:outline-bronze"
           aria-label={`${siteConfig.brandName} Home`}
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/20 bg-white/8 text-soft-white transition-colors group-hover:border-bronze/70 group-hover:text-bronze">
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M4 20V4H10V11H14V4H20V20"
-                stroke="currentColor"
-                strokeWidth="1.6"
-              />
-              <path d="M2 20H22" stroke="#C49A62" strokeWidth="1.6" />
-            </svg>
-          </span>
-          <span className="flex flex-col">
-            <span className="font-sans text-xs font-semibold tracking-[0.2em] uppercase text-soft-white">
-              {siteConfig.brandName}
-            </span>
-            <span className="font-mono text-[9px] tracking-[0.14em] uppercase text-ivory/70">
-              Civil &amp; Waterproofing
-            </span>
-          </span>
+          <img
+            src="/images/hbt-logo-light.svg"
+            alt="HARISHH BUILD TECH — Soumiya Construction"
+            width={220}
+            height={40}
+            className="h-9 w-auto object-contain transition-opacity group-hover:opacity-90 sm:h-10"
+          />
         </Link>
 
         {/* Desktop Navigation */}
@@ -154,7 +137,7 @@ export function SiteHeader() {
                         transition={{ duration: 0.18 }}
                         className="glass-dark-elevated glass-specular absolute left-0 top-full mt-3 w-[430px] rounded-2xl p-3.5 text-soft-white"
                       >
-                        <div className="mb-2 border-b border-white/12 px-2.5 pb-2 font-mono text-[10px] tracking-[0.18em] uppercase text-bronze">
+                        <div className="mb-2 border-b border-white/12 px-2.5 pb-2 font-sans font-semibold text-[10px] tracking-[0.18em] uppercase text-bronze">
                           Architectural Capabilities
                         </div>
                         <div className="grid gap-1">
@@ -267,7 +250,7 @@ export function SiteHeader() {
 
               {servicesItem?.children ? (
                 <div className="border-t border-white/15 pt-5">
-                  <div className="mb-3 font-mono text-[11px] tracking-[0.18em] uppercase text-bronze">
+                  <div className="mb-3 font-sans font-semibold text-[11px] tracking-[0.18em] uppercase text-bronze">
                     Services
                   </div>
                   <div className="grid gap-1.5">

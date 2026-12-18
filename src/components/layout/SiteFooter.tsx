@@ -14,7 +14,7 @@ export function SiteFooter() {
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-4">
-            <div className="font-mono text-[11px] tracking-[0.2em] uppercase text-bronze">
+            <div className="font-sans font-semibold text-[11px] tracking-[0.2em] uppercase text-bronze">
               {siteConfig.tagline}
             </div>
             <h2 className="mt-3 font-display text-3xl font-normal tracking-tight text-soft-white sm:text-4xl">
@@ -23,7 +23,7 @@ export function SiteFooter() {
             <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-grey">
               {siteConfig.description}
             </p>
-            <div className="mt-3 font-mono text-[10px] tracking-[0.14em] uppercase text-bronze/90">
+            <div className="mt-3 font-sans font-semibold text-[10px] tracking-[0.14em] uppercase text-bronze/90">
               Est. {siteConfig.establishedYear} &bull; {siteConfig.baiMembership}
             </div>
             <div className="mt-7">
@@ -36,7 +36,7 @@ export function SiteFooter() {
 
           {/* Navigation */}
           <div className="sm:col-span-4 lg:col-span-2">
-            <div className="font-mono text-[11px] tracking-[0.18em] uppercase text-bronze">
+            <div className="font-sans font-semibold text-[11px] tracking-[0.18em] uppercase text-bronze">
               Company
             </div>
             <ul className="mt-4 space-y-2.5 text-sm text-ivory/80">
@@ -70,7 +70,7 @@ export function SiteFooter() {
 
           {/* Services */}
           <div className="sm:col-span-4 lg:col-span-3">
-            <div className="font-mono text-[11px] tracking-[0.18em] uppercase text-bronze">
+            <div className="font-sans font-semibold text-[11px] tracking-[0.18em] uppercase text-bronze">
               Divisions &amp; Services
             </div>
             <ul className="mt-4 space-y-2.5 text-sm text-ivory/80">
@@ -89,12 +89,12 @@ export function SiteFooter() {
 
           {/* Verified Contact Details */}
           <div className="sm:col-span-4 lg:col-span-3">
-            <div className="font-mono text-[11px] tracking-[0.18em] uppercase text-bronze">
+            <div className="font-sans font-semibold text-[11px] tracking-[0.18em] uppercase text-bronze">
               Office &amp; Enquiries
             </div>
             <dl className="mt-4 space-y-3.5 text-sm text-ivory/80">
               <div>
-                <dt className="font-mono text-[10px] tracking-[0.14em] uppercase text-muted-grey">
+                <dt className="font-sans font-semibold text-[10px] tracking-[0.14em] uppercase text-muted-grey">
                   Phone / WhatsApp
                 </dt>
                 <dd className="mt-0.5">
@@ -104,7 +104,7 @@ export function SiteFooter() {
                 </dd>
               </div>
               <div>
-                <dt className="font-mono text-[10px] tracking-[0.14em] uppercase text-muted-grey">
+                <dt className="font-sans font-semibold text-[10px] tracking-[0.14em] uppercase text-muted-grey">
                   Email
                 </dt>
                 <dd className="mt-0.5 break-all">
@@ -117,7 +117,7 @@ export function SiteFooter() {
                 </dd>
               </div>
               <div>
-                <dt className="font-mono text-[10px] tracking-[0.14em] uppercase text-muted-grey">
+                <dt className="font-sans font-semibold text-[10px] tracking-[0.14em] uppercase text-muted-grey">
                   Address
                 </dt>
                 <dd className="mt-0.5 text-xs leading-relaxed text-muted-grey">
@@ -128,7 +128,7 @@ export function SiteFooter() {
                     href={contactConfig.googleMapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-mono text-[10px] tracking-[0.12em] uppercase text-bronze hover:underline"
+                    className="inline-flex items-center gap-1 font-sans font-semibold text-[10px] tracking-[0.12em] uppercase text-bronze hover:underline"
                   >
                     <MapPin className="h-3 w-3" aria-hidden="true" />
                     <span>Directions</span>
@@ -143,7 +143,7 @@ export function SiteFooter() {
           <p>
             &copy; {year} {siteConfig.brandName}. All rights reserved.
           </p>
-          <p className="font-mono text-[10px] tracking-[0.16em] uppercase text-muted-grey/80">
+          <p className="font-sans font-semibold text-[10px] tracking-[0.16em] uppercase text-muted-grey/80">
             Civil Engineering &bull; Building Construction &bull; Specialist Waterproofing
           </p>
         </div>

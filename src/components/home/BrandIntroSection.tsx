@@ -11,7 +11,7 @@ export function BrandIntroSection() {
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left Editorial Column */}
           <div className="lg:col-span-6">
-            <div className="font-mono text-[11px] tracking-[0.2em] uppercase text-arch-blue">
+            <div className="font-sans text-[11px] font-semibold tracking-[0.18em] uppercase text-arch-blue">
               {brandIntroContent.label}
             </div>
             <h2 className="mt-4 font-display text-4xl leading-[1.05] font-normal tracking-tight text-navy sm:text-5xl lg:text-6xl">
@@ -40,7 +40,7 @@ export function BrandIntroSection() {
                 />
               </div>
               <div className="glass-dark-elevated mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-xl px-4 py-3 text-xs text-ivory">
-                <span className="font-mono text-[10px] tracking-[0.16em] uppercase text-bronze">
+                <span className="font-sans text-[11px] font-semibold tracking-[0.14em] uppercase text-bronze">
                   Dindigul, Tamil Nadu &bull; Est. 2001
                 </span>
                 <span className="text-ivory/85">
@@ -55,14 +55,9 @@ export function BrandIntroSection() {
         <div className="mt-16 grid gap-8 border-t border-navy/12 pt-12 md:grid-cols-3">
           {brandIntroContent.pillars.map((pillar) => (
             <div key={pillar.code} className="space-y-3">
-              <div className="flex items-center gap-3">
-                <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-navy/15 bg-ivory font-mono text-xs text-bronze">
-                  {pillar.code}
-                </span>
-                <h3 className="font-sans text-sm font-semibold tracking-[0.06em] uppercase text-navy">
-                  {pillar.title}
-                </h3>
-              </div>
+              <h3 className="font-sans text-sm font-semibold tracking-[0.06em] uppercase text-navy">
+                {pillar.title}
+              </h3>
               <p className="text-sm leading-relaxed text-blueprint/80">
                 {pillar.text}
               </p>
@@ -73,7 +68,7 @@ export function BrandIntroSection() {
         {/* Official Mission & Vision */}
         <div className="mt-14 grid gap-6 border-t border-navy/12 pt-12 md:grid-cols-2">
           <div className="glass-ivory rounded-3xl p-7">
-            <div className="font-mono text-[10px] tracking-[0.18em] uppercase text-bronze">
+            <div className="font-sans text-[11px] font-semibold tracking-[0.18em] uppercase text-bronze">
               {missionVisionContent.mission.title}
             </div>
             <p className="mt-3 font-display text-2xl leading-snug text-navy">
@@ -81,7 +76,7 @@ export function BrandIntroSection() {
             </p>
           </div>
           <div className="glass-ivory rounded-3xl p-7">
-            <div className="font-mono text-[10px] tracking-[0.18em] uppercase text-bronze">
+            <div className="font-sans text-[11px] font-semibold tracking-[0.18em] uppercase text-bronze">
               {missionVisionContent.vision.title}
             </div>
             <p className="mt-3 font-display text-2xl leading-snug text-navy">

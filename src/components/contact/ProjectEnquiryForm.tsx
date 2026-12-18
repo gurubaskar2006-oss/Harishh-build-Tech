@@ -90,7 +90,7 @@ export function ProjectEnquiryForm() {
   return (
     <div className="glass-frosted glass-specular relative rounded-3xl p-6 text-soft-white sm:p-8 lg:p-10">
       <div className="border-b border-white/14 pb-4">
-        <div className="font-mono text-[10px] tracking-[0.18em] uppercase text-bronze">
+        <div className="font-sans font-semibold text-[10px] tracking-[0.18em] uppercase text-bronze">
           Project Enquiry Brief
         </div>
         <h3 className="mt-1 font-display text-2xl text-soft-white sm:text-3xl">
@@ -103,7 +103,7 @@ export function ProjectEnquiryForm() {
           <div>
             <label
               htmlFor="enquiry-name"
-              className="block font-mono text-[11px] tracking-[0.14em] uppercase text-ivory/85"
+              className="block font-sans font-semibold text-[11px] tracking-[0.14em] uppercase text-ivory/85"
             >
               Name *
             </label>
@@ -122,7 +122,7 @@ export function ProjectEnquiryForm() {
           <div>
             <label
               htmlFor="enquiry-email"
-              className="block font-mono text-[11px] tracking-[0.14em] uppercase text-ivory/85"
+              className="block font-sans font-semibold text-[11px] tracking-[0.14em] uppercase text-ivory/85"
             >
               Email *
             </label>
@@ -143,7 +143,7 @@ export function ProjectEnquiryForm() {
           <div>
             <label
               htmlFor="enquiry-phone"
-              className="block font-mono text-[11px] tracking-[0.14em] uppercase text-ivory/85"
+              className="block font-sans font-semibold text-[11px] tracking-[0.14em] uppercase text-ivory/85"
             >
               Phone *
             </label>
@@ -162,7 +162,7 @@ export function ProjectEnquiryForm() {
           <div>
             <label
               htmlFor="enquiry-type"
-              className="block font-mono text-[11px] tracking-[0.14em] uppercase text-ivory/85"
+              className="block font-sans font-semibold text-[11px] tracking-[0.14em] uppercase text-ivory/85"
             >
               Project Type *
             </label>
@@ -185,7 +185,7 @@ export function ProjectEnquiryForm() {
         <div>
           <label
             htmlFor="enquiry-location"
-            className="block font-mono text-[11px] tracking-[0.14em] uppercase text-ivory/85"
+            className="block font-sans font-semibold text-[11px] tracking-[0.14em] uppercase text-ivory/85"
           >
             Site Location / City *
           </label>
@@ -204,7 +204,7 @@ export function ProjectEnquiryForm() {
         <div>
           <label
             htmlFor="enquiry-description"
-            className="block font-mono text-[11px] tracking-[0.14em] uppercase text-ivory/85"
+            className="block font-sans font-semibold text-[11px] tracking-[0.14em] uppercase text-ivory/85"
           >
             Project Description *
           </label>
@@ -237,7 +237,7 @@ export function ProjectEnquiryForm() {
       {/* Honest Direct Dispatch Options */}
       {preparedEnquiry ? (
         <div className="glass-subtle mt-6 rounded-2xl p-5">
-          <div className="font-mono text-[11px] tracking-[0.16em] uppercase text-bronze">
+          <div className="font-sans font-semibold text-[11px] tracking-[0.16em] uppercase text-bronze">
             Enquiry Brief Ready — Send to {siteConfig.brandName}
           </div>
           <p className="mt-1.5 text-xs leading-relaxed text-ivory/85">

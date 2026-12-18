@@ -59,14 +59,14 @@ export function ProcessSection() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="flex flex-col justify-between gap-4 border-b border-ivory/15 pb-8 lg:flex-row lg:items-end">
           <div>
-            <div className="font-mono text-[11px] tracking-[0.2em] uppercase text-bronze">
-              06 / OUR PROCESS
+            <div className="font-sans text-[11px] font-semibold tracking-[0.18em] uppercase text-bronze">
+              OUR PROCESS
             </div>
             <h2 className="mt-3 font-display text-4xl leading-[1.06] font-normal tracking-tight text-soft-white sm:text-5xl">
               Five Measured Stages From Sketch to Handover.
             </h2>
           </div>
-          <p className="max-w-sm font-mono text-[11px] tracking-[0.14em] uppercase text-ivory/70">
+          <p className="max-w-sm font-sans text-xs font-medium tracking-[0.12em] uppercase text-ivory/75">
             Structured communication at every architectural milestone
           </p>
         </div>
@@ -78,25 +78,16 @@ export function ProcessSection() {
           ref={trackRef}
           className="flex flex-col gap-6 lg:w-max lg:flex-row lg:gap-8"
         >
-          {processStages.map((stage, index) => (
+          {processStages.map((stage) => (
             <article
               key={stage.number}
-              className="glass-dark-elevated flex flex-col justify-between rounded-3xl p-7 lg:min-h-[340px] lg:w-[390px] lg:p-8"
+              className="glass-dark-elevated flex flex-col justify-between rounded-3xl p-7 lg:min-h-[320px] lg:w-[390px] lg:p-8"
             >
               <div>
-                <div className="flex items-center justify-between border-b border-ivory/12 pb-4">
-                  <span className="font-mono text-xs tracking-[0.2em] text-bronze">
-                    STAGE {stage.number}
-                  </span>
-                  <span className="rounded-full border border-ivory/15 bg-navy/60 px-2.5 py-0.5 font-mono text-[10px] tracking-[0.14em] text-ivory/80">
-                    0{index + 1} / 05
-                  </span>
-                </div>
-
-                <h3 className="mt-6 font-display text-4xl tracking-tight text-soft-white">
+                <h3 className="font-display text-4xl tracking-tight text-soft-white">
                   {stage.title}
                 </h3>
-                <div className="mt-1 font-mono text-[11px] tracking-[0.14em] uppercase text-arch-blue">
+                <div className="mt-1.5 font-sans text-[11px] font-semibold tracking-[0.14em] uppercase text-bronze">
                   {stage.subtitle}
                 </div>
                 <p className="mt-4 text-sm leading-relaxed text-ivory/80">
@@ -104,7 +95,7 @@ export function ProcessSection() {
                 </p>
               </div>
 
-              <div className="mt-8 border-t border-ivory/12 pt-4 font-mono text-[10px] tracking-[0.16em] uppercase text-ivory/65">
+              <div className="mt-8 border-t border-ivory/12 pt-4 font-sans text-[11px] font-medium tracking-[0.12em] uppercase text-ivory/70">
                 Output: {stage.deliverableNote}
               </div>
             </article>

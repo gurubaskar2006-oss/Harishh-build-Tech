@@ -14,9 +14,9 @@ export const SEQUENCES: Record<"hero" | "exterior" | "interior", SequenceAsset> 
     alt: "HARISHH BUILD TECH conceptual architectural blueprint elevation transforming into a completed contemporary residence",
     aspectRatio: "16/9",
     stages: [
-      { threshold: 0, label: "01 / Architectural Blueprint" },
-      { threshold: 0.35, label: "02 / Structural Framing" },
-      { threshold: 0.72, label: "03 / Built Reality" },
+      { threshold: 0, label: "Architectural Blueprint" },
+      { threshold: 0.35, label: "Structural Framing" },
+      { threshold: 0.72, label: "Built Reality" },
     ],
   },
   exterior: {
@@ -28,9 +28,9 @@ export const SEQUENCES: Record<"hero" | "exterior" | "interior", SequenceAsset> 
     alt: "HARISHH BUILD TECH conceptual exterior elevation wireframe transforming into a completed stone and timber residence",
     aspectRatio: "16/9",
     stages: [
-      { threshold: 0, label: "01 / Elevation Grid" },
-      { threshold: 0.38, label: "02 / Facade Cladding" },
-      { threshold: 0.75, label: "03 / Dusk Illumination" },
+      { threshold: 0, label: "Elevation Grid" },
+      { threshold: 0.38, label: "Facade Cladding" },
+      { threshold: 0.75, label: "Dusk Illumination" },
     ],
   },
   interior: {
@@ -42,9 +42,9 @@ export const SEQUENCES: Record<"hero" | "exterior" | "interior", SequenceAsset> 
     alt: "HARISHH BUILD TECH conceptual interior floor plan descending into a double-height living room",
     aspectRatio: "16/9",
     stages: [
-      { threshold: 0, label: "01 / Spatial Floor Plan" },
-      { threshold: 0.38, label: "02 / Volume & Joinery" },
-      { threshold: 0.75, label: "03 / Finished Living Space" },
+      { threshold: 0, label: "Spatial Floor Plan" },
+      { threshold: 0.38, label: "Volume & Joinery" },
+      { threshold: 0.75, label: "Finished Living Space" },
     ],
   },
 };

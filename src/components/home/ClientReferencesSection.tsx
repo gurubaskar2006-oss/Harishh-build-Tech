@@ -9,7 +9,7 @@ export function ClientReferencesSection() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="flex flex-col justify-between gap-6 border-b border-navy/12 pb-8 lg:flex-row lg:items-end">
           <div>
-            <div className="font-mono text-[11px] tracking-[0.2em] uppercase text-arch-blue">
+            <div className="font-sans font-semibold text-[11px] tracking-[0.2em] uppercase text-arch-blue">
               CLIENT &amp; PROJECT REFERENCES
             </div>
             <h2 className="mt-3 font-display text-4xl leading-[1.06] font-normal tracking-tight text-navy sm:text-5xl">
@@ -29,7 +29,7 @@ export function ClientReferencesSection() {
               className="glass-ivory flex flex-col justify-between rounded-2xl p-5"
             >
               <div className="font-display text-2xl text-navy">{client.name}</div>
-              <div className="mt-3 flex items-center justify-between border-t border-navy/10 pt-3 font-mono text-[10px] tracking-[0.14em] uppercase text-blueprint/75">
+              <div className="mt-3 flex items-center justify-between border-t border-navy/10 pt-3 font-sans font-semibold text-[10px] tracking-[0.14em] uppercase text-blueprint/75">
                 <span>{client.location ?? "Tamil Nadu"}</span>
                 <span className="text-bronze">{client.sector}</span>
               </div>

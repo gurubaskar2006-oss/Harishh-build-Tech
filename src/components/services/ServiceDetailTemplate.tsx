@@ -19,7 +19,7 @@ export function ServiceDetailTemplate({ service }: ServiceDetailTemplateProps) {
   return (
     <>
       <PageBanner
-        eyebrow={`${service.code} / CAPABILITY`}
+        eyebrow={service.division}
         title={service.title}
         description={service.subtitle}
       />
@@ -47,7 +47,7 @@ export function ServiceDetailTemplate({ service }: ServiceDetailTemplateProps) {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="font-mono text-[11px] tracking-[0.2em] uppercase text-arch-blue">
+              <div className="font-sans font-semibold text-[11px] tracking-[0.2em] uppercase text-arch-blue">
                 Overview
               </div>
               <h2 className="mt-3 font-display text-3xl leading-snug text-navy sm:text-4xl">
@@ -72,8 +72,8 @@ export function ServiceDetailTemplate({ service }: ServiceDetailTemplateProps) {
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
           <div className="grid gap-8 lg:grid-cols-3">
             <div className="glass-light rounded-3xl p-7">
-              <div className="font-mono text-[11px] tracking-[0.18em] uppercase text-bronze">
-                01 / Architectural Approach
+              <div className="font-sans text-[11px] font-semibold tracking-[0.18em] uppercase text-bronze">
+                Architectural Approach
               </div>
               <ul className="mt-5 space-y-3.5 text-sm leading-relaxed text-blueprint/90">
                 {service.approach.map((point) => (
@@ -89,8 +89,8 @@ export function ServiceDetailTemplate({ service }: ServiceDetailTemplateProps) {
             </div>
 
             <div className="glass-light rounded-3xl p-7">
-              <div className="font-mono text-[11px] tracking-[0.18em] uppercase text-bronze">
-                02 / Scope &amp; Deliverables
+              <div className="font-sans text-[11px] font-semibold tracking-[0.18em] uppercase text-bronze">
+                Scope &amp; Deliverables
               </div>
               <ul className="mt-5 space-y-3 text-sm leading-relaxed text-navy/90">
                 {service.deliverables.map((item) => (
@@ -106,8 +106,8 @@ export function ServiceDetailTemplate({ service }: ServiceDetailTemplateProps) {
             </div>
 
             <div className="glass-light rounded-3xl p-7">
-              <div className="font-mono text-[11px] tracking-[0.18em] uppercase text-bronze">
-                03 / Materials &amp; Focus
+              <div className="font-sans text-[11px] font-semibold tracking-[0.18em] uppercase text-bronze">
+                Materials &amp; Focus
               </div>
               <ul className="mt-5 space-y-3 text-sm leading-relaxed text-blueprint/90">
                 {service.materialsAndFocus.map((item) => (
@@ -145,7 +145,7 @@ export function ServiceDetailTemplate({ service }: ServiceDetailTemplateProps) {
             </h2>
             <Link
               href="/services"
-              className="font-mono text-xs tracking-[0.16em] uppercase text-arch-blue hover:text-bronze"
+              className="font-sans font-semibold text-xs tracking-[0.16em] uppercase text-arch-blue hover:text-bronze"
             >
               All Services
             </Link>
@@ -158,7 +158,7 @@ export function ServiceDetailTemplate({ service }: ServiceDetailTemplateProps) {
                 href={`/services/${item.slug}`}
                 className="glass-ivory group rounded-2xl p-5 transition-all hover:-translate-y-0.5 hover:border-bronze/60"
               >
-                <div className="flex items-center justify-between font-mono text-[11px] tracking-[0.16em] text-bronze">
+                <div className="flex items-center justify-between font-sans font-semibold text-[11px] tracking-[0.16em] text-bronze">
                   <span>{item.code}</span>
                   <ArrowUpRight className="h-3.5 w-3.5 text-navy/50 group-hover:text-bronze" />
                 </div>

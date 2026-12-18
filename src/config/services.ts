@@ -54,10 +54,10 @@ export const servicesData: ServiceItem[] = [
     overview:
       "Waterproofing protects buildings from seepage, dampness, and long-term structural deterioration. HARISHH BUILD TECH delivers specialized waterproofing and industrial flooring systems for both new constructions and existing structures—combining site inspection, problem assessment, targeted treatment, and technical support.",
     approach: [
-      "01 / Site Inspection — Engineers inspect visible leaks, dampness, and substrate conditions",
-      "02 / Problem Assessment — Root-cause diagnosis tailored to new or aging structures",
-      "03 / Repair & Waterproofing Treatment — Trained applicators execute chemical, membrane, or screed systems",
-      "04 / Technical Support — Guidance on product selection and long-term structural protection",
+      "Site Inspection — Engineers inspect visible leaks, dampness, and substrate conditions",
+      "Problem Assessment — Root-cause diagnosis tailored to new or aging structures",
+      "Repair & Waterproofing Treatment — Trained applicators execute chemical, membrane, or screed systems",
+      "Technical Support — Guidance on product selection and long-term structural protection",
     ],
     deliverables: [
       "Terrace, Roof & Building Waterproofing",

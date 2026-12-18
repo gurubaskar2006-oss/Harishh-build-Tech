@@ -50,8 +50,8 @@ export default function ServicesOverviewPage() {
                     index % 2 === 1 ? "lg:order-1" : ""
                   }`}
                 >
-                  <div className="font-mono text-xs tracking-[0.18em] text-bronze">
-                    {service.code} / {service.division}
+                  <div className="font-sans text-[11px] font-semibold tracking-[0.16em] uppercase text-bronze">
+                    {service.division}
                   </div>
                   <h2 className="mt-2 font-display text-3xl text-navy sm:text-4xl">
                     {service.title}
@@ -64,7 +64,7 @@ export default function ServicesOverviewPage() {
                     {service.deliverables.slice(0, 5).map((item) => (
                       <span
                         key={item}
-                        className="rounded-lg border border-navy/12 bg-soft-white/90 px-3 py-1 font-mono text-[10px] tracking-[0.08em] uppercase text-navy/85"
+                        className="rounded-lg border border-navy/12 bg-soft-white/90 px-3 py-1 font-sans font-semibold text-[10px] tracking-[0.08em] uppercase text-navy/85"
                       >
                         {item}
                       </span>

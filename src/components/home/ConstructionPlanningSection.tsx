@@ -13,7 +13,7 @@ export function ConstructionPlanningSection() {
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left Header & Diptych */}
           <div className="lg:col-span-6">
-            <div className="font-mono text-[11px] tracking-[0.2em] uppercase text-arch-blue">
+            <div className="font-sans font-semibold text-[11px] tracking-[0.2em] uppercase text-arch-blue">
               {constructionPlanningContent.label}
             </div>
             <h2 className="mt-4 font-display text-4xl leading-[1.06] font-normal tracking-tight text-navy sm:text-5xl">
@@ -35,8 +35,8 @@ export function ConstructionPlanningSection() {
                     className="object-cover"
                   />
                 </div>
-                <div className="mt-2.5 px-2 pb-1 font-mono text-[10px] tracking-[0.16em] uppercase text-blueprint">
-                  01 / Blueprint Elevation
+                <div className="mt-2.5 px-2 pb-1 font-sans text-[11px] font-semibold tracking-[0.14em] uppercase text-blueprint">
+                  Blueprint Elevation
                 </div>
               </div>
 
@@ -50,8 +50,8 @@ export function ConstructionPlanningSection() {
                     className="object-cover"
                   />
                 </div>
-                <div className="mt-2.5 px-2 pb-1 font-mono text-[10px] tracking-[0.16em] uppercase text-bronze">
-                  02 / Built Reality
+                <div className="mt-2.5 px-2 pb-1 font-sans text-[11px] font-semibold tracking-[0.14em] uppercase text-bronze">
+                  Built Reality
                 </div>
               </div>
             </div>
@@ -74,7 +74,7 @@ export function ConstructionPlanningSection() {
               {constructionPlanningContent.items.map((item) => (
                 <div key={item.code} className="py-7 first:pt-6 last:pb-6">
                   <div className="flex items-baseline gap-4">
-                    <span className="font-mono text-xs tracking-[0.18em] text-bronze">
+                    <span className="font-sans font-semibold text-xs tracking-[0.18em] text-bronze">
                       {item.code}
                     </span>
                     <div>

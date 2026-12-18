@@ -13,7 +13,7 @@ export function WaterproofingSection() {
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Left Narrative & Scope */}
           <div className="lg:col-span-6">
-            <div className="font-mono text-[11px] tracking-[0.2em] uppercase text-bronze">
+            <div className="font-sans font-semibold text-[11px] tracking-[0.2em] uppercase text-bronze">
               {waterproofingDivisionContent.label}
             </div>
             <h2 className="mt-4 font-display text-4xl leading-[1.06] font-normal tracking-tight text-soft-white sm:text-5xl">
@@ -24,7 +24,7 @@ export function WaterproofingSection() {
             </p>
 
             <div className="mt-8 border-t border-ivory/15 pt-6">
-              <div className="font-mono text-[10px] tracking-[0.18em] uppercase text-bronze">
+              <div className="font-sans font-semibold text-[10px] tracking-[0.18em] uppercase text-bronze">
                 Waterproofing, Flooring &amp; Structural Repair Systems
               </div>
               <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2.5 text-sm text-ivory/88 sm:grid-cols-2">
@@ -61,7 +61,7 @@ export function WaterproofingSection() {
                     className="object-cover"
                   />
                 </div>
-                <div className="mt-2 px-1.5 font-mono text-[10px] tracking-[0.14em] uppercase text-ivory/85">
+                <div className="mt-2 px-1.5 font-sans font-semibold text-[10px] tracking-[0.14em] uppercase text-ivory/85">
                   SSM Mill &bull; Hot-Top Flooring
                 </div>
               </div>
@@ -76,7 +76,7 @@ export function WaterproofingSection() {
                     className="object-cover"
                   />
                 </div>
-                <div className="mt-2 px-1.5 font-mono text-[10px] tracking-[0.14em] uppercase text-bronze">
+                <div className="mt-2 px-1.5 font-sans font-semibold text-[10px] tracking-[0.14em] uppercase text-bronze">
                   LMW Coimbatore &bull; Micro-Concrete
                 </div>
               </div>
@@ -84,7 +84,7 @@ export function WaterproofingSection() {
 
             {/* 4-Step Waterproofing Process */}
             <div className="glass-frosted glass-specular relative rounded-3xl p-6">
-              <div className="font-mono text-[10px] tracking-[0.18em] uppercase text-bronze">
+              <div className="font-sans font-semibold text-[10px] tracking-[0.18em] uppercase text-bronze">
                 Waterproofing Execution Method
               </div>
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -93,8 +93,8 @@ export function WaterproofingSection() {
                     key={item.step}
                     className="rounded-2xl border border-white/12 bg-navy/35 p-4"
                   >
-                    <div className="font-mono text-[10px] tracking-[0.16em] text-bronze">
-                      {item.step} / {item.title}
+                    <div className="font-sans text-xs font-semibold tracking-[0.1em] uppercase text-bronze">
+                      {item.title}
                     </div>
                     <p className="mt-1.5 text-xs leading-relaxed text-ivory/80">
                       {item.detail}

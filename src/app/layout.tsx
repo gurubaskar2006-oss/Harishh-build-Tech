@@ -129,7 +129,7 @@ export default function RootLayout({
       <body className="flex min-h-full flex-col bg-soft-white text-navy">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-bronze focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:text-navy"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-bronze focus:px-4 focus:py-2 focus:font-sans font-semibold focus:text-xs focus:text-navy"
         >
           Skip to main content
         </a>

@@ -23,7 +23,7 @@ export function ContactSection() {
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left Verified Office & Contact Details */}
           <div className="lg:col-span-5">
-            <div className="font-mono text-[11px] tracking-[0.2em] uppercase text-bronze">
+            <div className="font-sans font-semibold text-[11px] tracking-[0.2em] uppercase text-bronze">
               {contactSectionContent.label}
             </div>
             <h2 className="mt-4 font-display text-4xl leading-[1.06] font-normal tracking-tight text-soft-white sm:text-5xl">
@@ -37,7 +37,7 @@ export function ContactSection() {
               <div className="flex items-start gap-4">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-bronze" aria-hidden="true" />
                 <div>
-                  <div className="font-mono text-[10px] tracking-[0.16em] uppercase text-muted-grey">
+                  <div className="font-sans font-semibold text-[10px] tracking-[0.16em] uppercase text-muted-grey">
                     Phone
                   </div>
                   <a
@@ -52,7 +52,7 @@ export function ContactSection() {
               <div className="flex items-start gap-4">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-bronze" aria-hidden="true" />
                 <div>
-                  <div className="font-mono text-[10px] tracking-[0.16em] uppercase text-muted-grey">
+                  <div className="font-sans font-semibold text-[10px] tracking-[0.16em] uppercase text-muted-grey">
                     Email
                   </div>
                   <a
@@ -70,7 +70,7 @@ export function ContactSection() {
                   aria-hidden="true"
                 />
                 <div>
-                  <div className="font-mono text-[10px] tracking-[0.16em] uppercase text-muted-grey">
+                  <div className="font-sans font-semibold text-[10px] tracking-[0.16em] uppercase text-muted-grey">
                     WhatsApp
                   </div>
                   <a
@@ -88,7 +88,7 @@ export function ContactSection() {
               <div className="flex items-start gap-4">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-bronze" aria-hidden="true" />
                 <div>
-                  <div className="font-mono text-[10px] tracking-[0.16em] uppercase text-muted-grey">
+                  <div className="font-sans font-semibold text-[10px] tracking-[0.16em] uppercase text-muted-grey">
                     Dindigul Office
                   </div>
                   <address className="mt-1 text-sm leading-relaxed not-italic text-ivory/85">
@@ -102,7 +102,7 @@ export function ContactSection() {
                     href={contactConfig.googleMapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-2 inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.14em] uppercase text-bronze hover:underline"
+                    className="mt-2 inline-flex items-center gap-1.5 font-sans font-semibold text-[11px] tracking-[0.14em] uppercase text-bronze hover:underline"
                   >
                     <span>Open in Google Maps</span>
                     <ExternalLink className="h-3 w-3" aria-hidden="true" />

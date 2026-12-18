@@ -1,5 +1,6 @@
 import { HeroSection } from "@/components/home/HeroSection";
 import { BrandIntroSection } from "@/components/home/BrandIntroSection";
+import { ProfessionalMembershipsSection } from "@/components/home/ProfessionalMembershipsSection";
 import { CapabilitiesSection } from "@/components/home/CapabilitiesSection";
 import { WaterproofingSection } from "@/components/home/WaterproofingSection";
 import { InteriorWorksSection } from "@/components/home/InteriorWorksSection";
@@ -15,12 +16,13 @@ export default function HomePage() {
     <>
       <HeroSection />
       <BrandIntroSection />
+      <ProfessionalMembershipsSection />
       <CapabilitiesSection />
       <WaterproofingSection />
       <InteriorWorksSection />
       <ExteriorWorksSection />
       <ProcessSection />
-      <ProjectShowcaseSection maxItems={6} />
+      <ProjectShowcaseSection />
       <ClientReferencesSection />
       <WhyChooseUsSection />
       <ContactSection />

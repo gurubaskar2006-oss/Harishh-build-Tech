@@ -83,14 +83,7 @@ export function HeroSection() {
       {/* Editorial Hero Composition & Floating Glass Telemetry */}
       <div className="relative z-20 mx-auto flex w-full max-w-7xl flex-col justify-between gap-8 px-5 sm:px-8 lg:flex-row lg:items-end lg:px-12">
         <div className="max-w-2xl">
-          <div className="glass-dark inline-flex items-center gap-2.5 rounded-full px-3.5 py-1.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-bronze" aria-hidden="true" />
-            <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-ivory/90">
-              {heroContent.eyebrow}
-            </span>
-          </div>
-
-          <h1 className="mt-5 font-display text-5xl leading-[0.94] font-normal tracking-tight text-soft-white sm:text-6xl lg:text-7xl xl:text-8xl">
+          <h1 className="font-display text-5xl leading-[0.94] font-normal tracking-tight text-soft-white sm:text-6xl lg:text-7xl xl:text-8xl">
             <span className="block">{heroContent.headlineLine1}</span>
             <span className="mt-1 block italic text-ivory">
               {heroContent.headlineLine2}
@@ -115,7 +108,7 @@ export function HeroSection() {
 
         {/* Floating Glass Scroll-Sequence Stage Indicator */}
         <div className="glass-dark-elevated glass-specular relative w-full max-w-xs rounded-2xl p-4 sm:p-5">
-          <div className="font-mono text-[10px] tracking-[0.16em] uppercase text-ivory/70">
+          <div className="font-sans text-[11px] font-semibold tracking-[0.16em] uppercase text-ivory/75">
             <span>Scroll Transformation</span>
           </div>
 
