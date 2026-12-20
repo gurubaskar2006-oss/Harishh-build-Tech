@@ -5,6 +5,7 @@ import Image from "next/image";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { Pause, Play, RotateCcw, Box, Images } from "lucide-react";
 import {
   platinum3DBuildings,
@@ -80,8 +81,18 @@ export function Platinum3DViewer({
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
     container.innerHTML = "";
     container.appendChild(renderer.domElement);
+
+    // Studio PBR environment reflections for glass, bronze, mullions & stone
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const roomEnv = new RoomEnvironment();
+    const envTarget = pmrem.fromScene(roomEnv, 0.04);
+    scene.environment = envTarget.texture;
+    scene.environmentIntensity = 0.55;
+    roomEnv.dispose();
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
@@ -100,14 +111,16 @@ export function Platinum3DViewer({
     controls.update();
     controlsRef.current = controls;
 
-    // Studio lighting
-    const hemiLight = new THREE.HemisphereLight("#f5f5f2", "#1e2730", 0.9);
+    // Architectural studio lighting (golden-hour key + cool sky fill + crisp rim)
+    const hemiLight = new THREE.HemisphereLight("#f7f4ee", "#1a232d", 0.72);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight("#fff8ed", 1.45);
-    keyLight.position.set(8, 12, 7);
+    const keyLight = new THREE.DirectionalLight("#ffefd4", 2.05);
+    keyLight.position.set(8.5, 11.5, 7.2);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(2048, 2048);
+    keyLight.shadow.bias = -0.0004;
+    keyLight.shadow.normalBias = 0.02;
     keyLight.shadow.camera.near = 1;
     keyLight.shadow.camera.far = 30;
     keyLight.shadow.camera.left = -8;
@@ -116,31 +129,46 @@ export function Platinum3DViewer({
     keyLight.shadow.camera.bottom = -8;
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight("#a8c4db", 0.55);
-    fillLight.position.set(-8, 6, -7);
+    const fillLight = new THREE.DirectionalLight("#9ec1de", 0.72);
+    fillLight.position.set(-8.5, 5.5, -6.5);
     scene.add(fillLight);
+
+    const rimLight = new THREE.DirectionalLight("#e6c79c", 0.52);
+    rimLight.position.set(-5, 6.5, 8);
+    scene.add(rimLight);
 
     // Subtle studio ground & shadow receiver
     const groundGeo = new THREE.PlaneGeometry(40, 40);
     const groundMat = new THREE.MeshStandardMaterial({
-      color: "#15191e",
-      roughness: 0.95,
-      metalness: 0.02,
+      color: "#14181d",
+      roughness: 0.92,
+      metalness: 0.04,
     });
     const ground = new THREE.Mesh(groundGeo, groundMat);
     ground.rotation.x = -Math.PI / 2;
     ground.receiveShadow = true;
     scene.add(ground);
 
-    const sitePlinthGeo = new THREE.BoxGeometry(6.4, 0.12, 6.4);
+    const sitePlinthGeo = new THREE.BoxGeometry(6.6, 0.12, 6.6);
     const sitePlinthMat = new THREE.MeshStandardMaterial({
       color: "#222932",
-      roughness: 0.85,
+      roughness: 0.78,
+      metalness: 0.1,
     });
     const sitePlinth = new THREE.Mesh(sitePlinthGeo, sitePlinthMat);
     sitePlinth.position.y = 0.06;
     sitePlinth.receiveShadow = true;
     scene.add(sitePlinth);
+
+    const plinthTrimGeo = new THREE.BoxGeometry(6.64, 0.022, 6.64);
+    const plinthTrimMat = new THREE.MeshStandardMaterial({
+      color: "#C49A62",
+      metalness: 0.75,
+      roughness: 0.34,
+    });
+    const plinthTrim = new THREE.Mesh(plinthTrimGeo, plinthTrimMat);
+    plinthTrim.position.y = 0.115;
+    scene.add(plinthTrim);
 
     let modelRoot: THREE.Object3D | null = null;
 
@@ -218,7 +246,14 @@ export function Platinum3DViewer({
       groundMat.dispose();
       sitePlinthGeo.dispose();
       sitePlinthMat.dispose();
+      plinthTrimGeo.dispose();
+      plinthTrimMat.dispose();
+      envTarget.dispose();
+      pmrem.dispose();
       if (modelRoot) {
+        if (typeof modelRoot.userData.disposeTextures === "function") {
+          modelRoot.userData.disposeTextures();
+        }
         modelRoot.traverse((obj) => {
           const mesh = obj as THREE.Mesh;
           if (mesh.geometry) mesh.geometry.dispose();

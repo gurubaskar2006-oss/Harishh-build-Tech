@@ -33,7 +33,7 @@ export const servicesData: ServiceItem[] = [
       "Coordinated Civil, MEP & Finishing Trades",
       "Durable Masonry & Weather-Resistant Envelopes",
     ],
-    heroImage: "/images/projects/civil/chettinayakanpatti-building.jpg",
+    heroImage: "/images/platinum-3d/building-3-1.jpg",
     secondaryImage: "/images/projects/civil/rm-colony-dindigul.jpg",
     sequence: SEQUENCES.hero,
     seo: {
@@ -345,7 +345,7 @@ export const servicesData: ServiceItem[] = [
       "Engineered Foundation & Plinth Systems",
       "Coordinated Civil, MEP & Finishing Trades",
     ],
-    heroImage: "/images/projects/civil/chettinayakanpatti-building.jpg",
+    heroImage: "/images/platinum-3d/building-3-1.jpg",
     secondaryImage: "/images/projects/civil/oddanchatram-building.jpg",
     sequence: SEQUENCES.hero,
     seo: {

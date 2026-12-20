@@ -49,10 +49,6 @@ export function HeroSection() {
     return () => mm.revert();
   }, []);
 
-  const currentStage =
-    [...SEQUENCES.hero.stages].reverse().find((s) => progress >= s.threshold) ??
-    SEQUENCES.hero.stages[0];
-
   return (
     <section aria-label="Hero — From Blueprint to Reality" className="relative w-full">
       <div
@@ -80,7 +76,7 @@ export function HeroSection() {
         className="pointer-events-none absolute inset-y-0 left-0 z-10 w-full bg-gradient-to-r from-navy/75 via-navy/25 to-transparent lg:w-1/2"
       />
 
-      {/* Editorial Hero Composition & Floating Glass Telemetry */}
+      {/* Editorial Hero Composition */}
       <div className="relative z-20 mx-auto flex w-full max-w-7xl flex-col justify-between gap-8 px-5 sm:px-8 lg:flex-row lg:items-end lg:px-12">
         <div className="max-w-2xl">
           <h1 className="font-display text-5xl leading-[0.94] font-normal tracking-tight text-soft-white sm:text-6xl lg:text-7xl xl:text-8xl">
@@ -103,24 +99,6 @@ export function HeroSection() {
             <Button href={heroContent.secondaryCta.href} variant="glass-dark" size="lg">
               <span>{heroContent.secondaryCta.label}</span>
             </Button>
-          </div>
-        </div>
-
-        {/* Floating Glass Scroll-Sequence Stage Indicator */}
-        <div className="glass-dark-elevated glass-specular relative w-full max-w-xs rounded-2xl p-4 sm:p-5">
-          <div className="font-sans text-[11px] font-semibold tracking-[0.16em] uppercase text-ivory/75">
-            <span>Scroll Transformation</span>
-          </div>
-
-          <div className="mt-2 font-sans text-sm font-medium text-soft-white">
-            {currentStage.label}
-          </div>
-
-          <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-ivory/15">
-            <div
-              className="h-full rounded-full bg-bronze transition-[width] duration-75"
-              style={{ width: `${Math.max(4, Math.round(progress * 100))}%` }}
-            />
           </div>
         </div>
       </div>

@@ -40,11 +40,6 @@ export function ExteriorWorksSection() {
     return () => mm.revert();
   }, []);
 
-  const currentStage =
-    [...SEQUENCES.exterior.stages]
-      .reverse()
-      .find((s) => progress >= s.threshold) ?? SEQUENCES.exterior.stages[0];
-
   return (
     <section id="exteriors" className="relative w-full">
       <div
@@ -63,12 +58,6 @@ export function ExteriorWorksSection() {
                   fit="contain"
                   className="h-full w-full"
                 />
-              </div>
-
-              <div className="glass-dark-elevated absolute bottom-5 left-5 right-5 z-20 flex items-center justify-between gap-4 rounded-xl px-4 py-2.5 sm:bottom-6 sm:left-6 sm:right-auto sm:min-w-[240px]">
-                <span className="font-sans font-semibold text-[10px] tracking-[0.16em] uppercase text-soft-white">
-                  {currentStage.label}
-                </span>
               </div>
             </div>
 
