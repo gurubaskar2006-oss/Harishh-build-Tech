@@ -181,7 +181,7 @@ export function WaterproofingPageView() {
                   const rad = (node.angleDeg * Math.PI) / 180;
                   const cx = 530;
                   const cy = 330;
-                  const startR = 96;
+                  const startR = 114;
                   const sx = cx + Math.cos(rad) * startR;
                   const sy = cy + Math.sin(rad) * startR;
                   const tx = cx + Math.cos(rad) * 365;
@@ -239,12 +239,12 @@ export function WaterproofingPageView() {
                 })}
               </svg>
 
-              {/* Layer 2: Central Hexagonal Hub (true hex geometry, opaque so zero lines bleed through) */}
+              {/* Layer 2: Central Hexagonal Hub (true hex geometry, generous sizing so all text fits cleanly) */}
               <motion.div
                 initial={prefersReduced ? false : { scale: 0.86, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute left-1/2 top-1/2 z-20 flex h-[214px] w-[202px] -translate-x-1/2 -translate-y-1/2 items-center justify-center"
+                className="absolute left-1/2 top-1/2 z-20 flex h-[260px] w-[246px] -translate-x-1/2 -translate-y-1/2 items-center justify-center"
               >
                 {/* Outer bronze hexagonal rim */}
                 <div
@@ -257,26 +257,33 @@ export function WaterproofingPageView() {
                 />
                 {/* Inner deep navy hexagonal surface */}
                 <div
-                  className="relative flex h-[206px] w-[194px] flex-col items-center justify-center bg-gradient-to-b from-[#1a2733] via-[#121b24] to-[#0e151c] px-5 text-center"
+                  className="relative flex h-[252px] w-[238px] flex-col items-center justify-center bg-gradient-to-b from-[#1a2733] via-[#121b24] to-[#0e151c] px-7 py-6 text-center"
                   style={{
                     clipPath:
                       "polygon(50% 0%, 96% 24%, 96% 76%, 50% 100%, 4% 76%, 4% 24%)",
                   }}
                 >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-bronze/40 bg-bronze/15 text-bronze shadow-inner">
-                    <ShieldCheck className="h-6 w-6" aria-hidden="true" />
+                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-bronze/40 bg-bronze/15 text-bronze shadow-inner">
+                    <ShieldCheck className="h-5 w-5" aria-hidden="true" />
                   </div>
-                  <div className="mt-3 font-sans text-[10px] font-semibold tracking-[0.22em] uppercase text-bronze">
+                  <div className="mt-2.5 font-sans text-[10px] font-semibold tracking-[0.22em] uppercase text-bronze">
                     Division Core
                   </div>
-                  <div className="mt-1 font-display text-xl leading-tight text-soft-white">
-                    Waterproofing Solutions
-                  </div>
-                  <div className="mt-2 font-mono text-[10px] tracking-[0.12em] text-ivory/55">
-                    8 SPECIALIST SYSTEMS
+                  <div className="mt-1 font-display text-[22px] leading-[1.1] text-soft-white">
+                    Waterproofing
+                    <br />
+                    Solutions
                   </div>
                 </div>
               </motion.div>
+
+              {/* Subtle Interactive Hint directly below the hexagon hub */}
+              <div
+                className="pointer-events-none absolute left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-bronze/35 bg-[#121b24]/92 px-3.5 py-1 font-sans text-[10px] font-semibold tracking-[0.16em] uppercase text-bronze shadow-[0_8px_24px_rgba(0,0,0,0.4)]"
+                style={{ top: "calc(50% + 144px)" }}
+              >
+                Hover It
+              </div>
 
               {/* Layer 1: 8 Surrounding Architectural Node Cards */}
               {waterproofingMindmapNodes.map((node, idx) => {
