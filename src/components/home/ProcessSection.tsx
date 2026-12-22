@@ -3,7 +3,16 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import {
+  Compass,
+  DraftingCompass,
+  HardHat,
+  KeyRound,
+  PenTool,
+} from "lucide-react";
 import { processStages } from "@/config/content";
+
+const STAGE_ICONS = [Compass, DraftingCompass, PenTool, HardHat, KeyRound];
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -78,28 +87,39 @@ export function ProcessSection() {
           ref={trackRef}
           className="flex flex-col gap-6 lg:w-max lg:flex-row lg:gap-8"
         >
-          {processStages.map((stage) => (
-            <article
-              key={stage.number}
-              className="glass-dark-elevated flex flex-col justify-between rounded-3xl p-7 lg:min-h-[320px] lg:w-[390px] lg:p-8"
-            >
-              <div>
-                <h3 className="font-display text-4xl tracking-tight text-soft-white">
-                  {stage.title}
-                </h3>
-                <div className="mt-1.5 font-sans text-[11px] font-semibold tracking-[0.14em] uppercase text-bronze">
-                  {stage.subtitle}
+          {processStages.map((stage, idx) => {
+            const Icon = STAGE_ICONS[idx] ?? Compass;
+            return (
+              <article
+                key={stage.number}
+                className="glass-dark-elevated group flex flex-col justify-between rounded-3xl p-7 transition-colors duration-300 hover:border-bronze/50 lg:min-h-[340px] lg:w-[390px] lg:p-8"
+              >
+                <div>
+                  <div className="mb-6 flex items-center justify-between">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-bronze/40 bg-bronze/15 text-bronze transition-colors group-hover:bg-bronze group-hover:text-navy">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <span className="font-mono text-xs font-semibold tracking-[0.16em] text-bronze/85">
+                      {stage.number}
+                    </span>
+                  </div>
+                  <h3 className="font-display text-4xl tracking-tight text-soft-white">
+                    {stage.title}
+                  </h3>
+                  <div className="mt-1.5 font-sans text-[11px] font-semibold tracking-[0.14em] uppercase text-bronze">
+                    {stage.subtitle}
+                  </div>
+                  <p className="mt-4 text-sm leading-relaxed text-ivory/80">
+                    {stage.description}
+                  </p>
                 </div>
-                <p className="mt-4 text-sm leading-relaxed text-ivory/80">
-                  {stage.description}
-                </p>
-              </div>
 
-              <div className="mt-8 border-t border-ivory/12 pt-4 font-sans text-[11px] font-medium tracking-[0.12em] uppercase text-ivory/70">
-                Output: {stage.deliverableNote}
-              </div>
-            </article>
-          ))}
+                <div className="mt-8 border-t border-ivory/12 pt-4 font-sans text-[11px] font-medium tracking-[0.12em] uppercase text-ivory/70">
+                  Output: {stage.deliverableNote}
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
       </div>

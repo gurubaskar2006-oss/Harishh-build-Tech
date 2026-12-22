@@ -109,6 +109,7 @@ export function ProjectShowcaseSection({ maxItems }: ProjectShowcaseSectionProps
               selectedCategory === "All" &&
               index === 0 &&
               displayedProjects.length > 2;
+            const projectNumber = String(index + 1).padStart(2, "0");
 
             return (
               <article
@@ -135,13 +136,20 @@ export function ProjectShowcaseSection({ maxItems }: ProjectShowcaseSectionProps
                       }
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
                     />
+                    <span
+                      aria-hidden="true"
+                      className="glass-dark-elevated absolute left-3 top-3 z-10 inline-flex items-center justify-center rounded-xl border border-bronze/40 px-2.5 py-1 font-mono text-xs font-semibold tracking-[0.12em] text-bronze shadow-md"
+                    >
+                      {projectNumber}
+                    </span>
                   </div>
 
                   <div className="mt-5 flex flex-1 flex-col justify-between">
                     <div>
                       <div className="flex flex-wrap items-center justify-between gap-2 font-sans text-[11px] font-semibold tracking-[0.14em] uppercase">
                         <span className="text-bronze">
-                          {project.category} &bull; {project.discipline}
+                          {projectNumber} &bull; {project.category} &bull;{" "}
+                          {project.discipline}
                         </span>
                         <span className="text-arch-blue">{project.location}</span>
                       </div>

@@ -70,10 +70,34 @@ export function SiteHeader() {
   return (
     <header className="pointer-events-none fixed inset-x-0 top-3 z-50 px-4 sm:top-4 sm:px-6 lg:px-8">
       <div
-        className={`glass-specular pointer-events-auto relative mx-auto flex h-16 max-w-7xl items-center justify-between rounded-2xl px-4 transition-all duration-300 sm:px-6 ${
-          scrolled ? "glass-dark-elevated" : "glass-dark"
-        }`}
+        className="pointer-events-auto relative mx-auto flex h-16 max-w-7xl items-center justify-between overflow-visible rounded-2xl border px-4 transition-all duration-300 sm:px-6"
+        style={{
+          backgroundColor: scrolled
+            ? "rgba(14, 21, 29, 0.72)"
+            : "rgba(14, 21, 29, 0.44)",
+          backgroundImage:
+            "linear-gradient(135deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.04) 45%, rgba(255,255,255,0.02) 70%, rgba(196,154,98,0.10) 100%)",
+          borderColor: scrolled
+            ? "rgba(255, 255, 255, 0.26)"
+            : "rgba(255, 255, 255, 0.20)",
+          backdropFilter: "blur(24px) saturate(180%)",
+          WebkitBackdropFilter: "blur(24px) saturate(180%)",
+          boxShadow: [
+            "inset 0 1.5px 0 rgba(255, 255, 255, 0.40)",
+            "inset 0 -1px 0 rgba(255, 255, 255, 0.12)",
+            "inset 1px 0 0 rgba(255, 255, 255, 0.14)",
+            "inset -1px 0 0 rgba(255, 255, 255, 0.14)",
+            scrolled
+              ? "0 20px 48px rgba(4, 10, 16, 0.42)"
+              : "0 14px 36px rgba(4, 10, 16, 0.26)",
+          ].join(", "),
+        }}
       >
+        {/* Crisp top specular edge highlight */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white/60 to-transparent"
+        />
         {/* Brand Logo (exact vector & typography from HBT LOGO v1) */}
         <Link
           href="/"
