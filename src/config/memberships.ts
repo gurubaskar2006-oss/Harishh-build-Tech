@@ -18,9 +18,9 @@ export const membershipsContent = {
 };
 
 /**
- * TRACK 01 (Left-to-Right): First group of verified transparent logos.
+ * All 5 verified transparent affiliation logos.
  */
-export const membershipTrackOne: MembershipOrganisation[] = [
+export const allMembershipLogos: MembershipOrganisation[] = [
   {
     id: "yes-connect",
     name: "Young Entrepreneur School (YES Connect)",
@@ -36,12 +36,6 @@ export const membershipTrackOne: MembershipOrganisation[] = [
     name: "Builders' Association of India (BAI)",
     logo: "/images/affiliations/bai.png",
   },
-];
-
-/**
- * TRACK 02 (Right-to-Left): Remaining verified transparent logos.
- */
-export const membershipTrackTwo: MembershipOrganisation[] = [
   {
     id: "bni",
     name: "BNI",
@@ -52,6 +46,19 @@ export const membershipTrackTwo: MembershipOrganisation[] = [
     name: "Lions Clubs International",
     logo: "/images/affiliations/lions-clubs-international.svg",
   },
+];
+
+/**
+ * TRACK 01 (Left-to-Right): All 5 verified logos.
+ */
+export const membershipTrackOne: MembershipOrganisation[] = allMembershipLogos;
+
+/**
+ * TRACK 02 (Right-to-Left): All 5 verified logos in offset order for balance.
+ */
+export const membershipTrackTwo: MembershipOrganisation[] = [
+  ...allMembershipLogos.slice(2),
+  ...allMembershipLogos.slice(0, 2),
 ];
 
 /**
