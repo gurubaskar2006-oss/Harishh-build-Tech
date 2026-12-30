@@ -42,7 +42,7 @@ export default function HomePage() {
       <WaterproofingSection />
 
       <ProcessSection />
-      <ProjectShowcaseSection />
+      <ProjectShowcaseSection initialCount={8} />
       <ClientReferencesSection />
       <WhyChooseUsSection />
       <ContactSection />

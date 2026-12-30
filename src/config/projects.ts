@@ -643,6 +643,56 @@ export const portfolioProjects: PortfolioProject[] = [
     },
   },
   {
+    slug: "craftsman-automation-coimbatore-facility",
+    code: "WP 05",
+    title: "Craftsman Automation – Coimbatore Industrial Flooring",
+    category: "Waterproofing",
+    discipline: "Industrial",
+    location: "Coimbatore, Tamil Nadu",
+    clientReference: "Craftsman Automation Ltd., Coimbatore",
+    sourceProfile: "Waterproofing Profile",
+    summary:
+      "Heavy-duty industrial flooring and protective coating works executed at Craftsman Automation Ltd., Coimbatore.",
+    narrative:
+      "Seamless industrial floor finishing and surface protection system installed inside an active CNC manufacturing facility at Craftsman Automation Ltd., Coimbatore, engineered for abrasion resistance, chemical durability, and clean day-to-day operations.",
+    scopeHighlights: [
+      "CNC manufacturing bay surface protection",
+      "Abrasion & oil-resistant coating system",
+      "High-durability industrial finish",
+    ],
+    coverImage: "/images/projects/waterproofing/craftsman-automation-coimbatore.jpg",
+    seo: {
+      title: "Craftsman Automation Coimbatore Flooring | HARISHH BUILD TECH",
+      description:
+        "Industrial flooring and protective coatings at Craftsman Automation Ltd., Coimbatore by HARISHH BUILD TECH.",
+    },
+  },
+  {
+    slug: "craftsman-industrial-grout-works",
+    code: "WP 06",
+    title: "Craftsman Automation – Industrial Grout Works",
+    category: "Waterproofing",
+    discipline: "Industrial",
+    location: "Coimbatore, Tamil Nadu",
+    clientReference: "Craftsman Automation Ltd.",
+    sourceProfile: "Waterproofing Profile",
+    summary:
+      "Precision industrial grouting works executed for heavy machinery bases, slabs, and concrete joints at Craftsman Automation.",
+    narrative:
+      "Dedicated non-shrink precision grouting package executed at Craftsman Automation to stabilize industrial floor joints and load-bearing equipment areas while sealing pathways against moisture ingress.",
+    scopeHighlights: [
+      "Non-shrink precision industrial grouting",
+      "Dynamic load-transfer stabilization",
+      "Joint & void moisture sealing",
+    ],
+    coverImage: "/images/projects/waterproofing/craftsman-industrial-grout.jpg",
+    seo: {
+      title: "Craftsman Industrial Grout Works | HARISHH BUILD TECH",
+      description:
+        "Industrial grout works executed at Craftsman Automation by HARISHH BUILD TECH.",
+    },
+  },
+  {
     slug: "lmw-coimbatore-micro-concrete",
     code: "SR 01",
     title: "LMW Coimbatore – Micro-Concrete Structural Repair",

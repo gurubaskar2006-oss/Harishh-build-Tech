@@ -266,6 +266,7 @@ export function Platinum3DViewer({
         });
       }
       renderer.dispose();
+      container.innerHTML = "";
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeBuildingId, viewMode]);
@@ -329,7 +330,7 @@ export function Platinum3DViewer({
 
       {/* Interactive Viewport */}
       {viewMode === "3d" ? (
-        <div className="relative">
+        <div key="3d-viewport" className="relative">
           <div
             ref={mountRef}
             className="h-[420px] w-full cursor-grab active:cursor-grabbing sm:h-[540px]"
@@ -393,14 +394,23 @@ export function Platinum3DViewer({
           </div>
         </div>
       ) : (
-        <div className="p-6 lg:p-8">
-          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl bg-black/30">
+        <div key="gallery-viewport" className="p-6 lg:p-8">
+          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl bg-[#0e151c]">
+            {/* Soft blurred fill of the active render so portrait/square elevations have no harsh empty bars */}
+            <Image
+              src={building.views[activePhotoIndex]?.image ?? building.views[0].image}
+              alt=""
+              fill
+              aria-hidden="true"
+              sizes="(max-width: 1024px) 100vw, 80vw"
+              className="scale-110 object-cover opacity-35 blur-2xl"
+            />
             <Image
               src={building.views[activePhotoIndex]?.image ?? building.views[0].image}
               alt={`${building.title} — ${building.views[activePhotoIndex]?.label}`}
               fill
               sizes="(max-width: 1024px) 100vw, 80vw"
-              className="object-contain"
+              className="relative z-10 object-contain"
             />
           </div>
           <div className="mt-4 flex flex-wrap gap-2">

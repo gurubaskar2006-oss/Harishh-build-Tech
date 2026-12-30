@@ -20,19 +20,30 @@ const CATEGORY_TABS: Array<{ id: CategoryFilter; label: string }> = [
 
 interface ProjectShowcaseSectionProps {
   maxItems?: number;
+  initialCount?: number;
 }
 
-export function ProjectShowcaseSection({ maxItems }: ProjectShowcaseSectionProps) {
+export function ProjectShowcaseSection({
+  maxItems,
+  initialCount,
+}: ProjectShowcaseSectionProps) {
   const [selectedCategory, setSelectedCategory] = useState<CategoryFilter>("All");
+  const [expanded, setExpanded] = useState(false);
 
   const filteredProjects =
     selectedCategory === "All"
       ? portfolioProjects
       : portfolioProjects.filter((p) => p.category === selectedCategory);
 
-  const displayedProjects = maxItems
-    ? filteredProjects.slice(0, maxItems)
+  const visibleLimit = maxItems ?? (!expanded && initialCount ? initialCount : undefined);
+  const displayedProjects = visibleLimit
+    ? filteredProjects.slice(0, visibleLimit)
     : filteredProjects;
+  const remainingCount = filteredProjects.length - displayedProjects.length;
+  const canToggleExpand =
+    !maxItems &&
+    typeof initialCount === "number" &&
+    filteredProjects.length > initialCount;
 
   return (
     <section
@@ -78,7 +89,10 @@ export function ProjectShowcaseSection({ maxItems }: ProjectShowcaseSectionProps
                   type="button"
                   role="tab"
                   aria-selected={active}
-                  onClick={() => setSelectedCategory(tab.id)}
+                  onClick={() => {
+                    setSelectedCategory(tab.id);
+                    setExpanded(false);
+                  }}
                   className={`relative pb-3.5 font-sans text-xs font-medium tracking-[0.08em] uppercase transition-colors sm:text-sm ${
                     active ? "text-navy" : "text-blueprint/65 hover:text-navy"
                   }`}
@@ -176,6 +190,30 @@ export function ProjectShowcaseSection({ maxItems }: ProjectShowcaseSectionProps
             );
           })}
         </motion.div>
+
+        {/* See More / Show Less Toggle (Homepage) */}
+        {canToggleExpand ? (
+          <div className="mt-12 flex flex-wrap items-center justify-center gap-4">
+            <button
+              type="button"
+              onClick={() => setExpanded((prev) => !prev)}
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-navy px-7 py-3.5 font-sans text-xs font-semibold tracking-[0.14em] uppercase text-soft-white shadow-[0_14px_34px_rgba(16,24,32,0.16)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-blueprint hover:text-bronze"
+            >
+              <span>
+                {expanded
+                  ? "Show Less Projects"
+                  : `See More Projects (${remainingCount} More)`}
+              </span>
+            </button>
+            <Link
+              href="/projects"
+              className="inline-flex items-center gap-1.5 rounded-full border border-navy/15 bg-ivory/70 px-6 py-3.5 font-sans text-xs font-semibold tracking-[0.14em] uppercase text-navy transition-colors hover:border-bronze/60 hover:text-bronze"
+            >
+              <span>Full Portfolio</span>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+        ) : null}
       </div>
     </section>
   );
