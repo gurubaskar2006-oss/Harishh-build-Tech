@@ -144,7 +144,7 @@ export function SiteFooter() {
             &copy; {year} {siteConfig.brandName}. All rights reserved.
           </p>
           <p className="font-sans font-semibold text-[10px] tracking-[0.16em] uppercase text-muted-grey/80">
-            Civil Engineering &bull; Building Construction &bull; Specialist Waterproofing
+            Developed by 6th Civilians Corporation
           </p>
         </div>
       </div>
