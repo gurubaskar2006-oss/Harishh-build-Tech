@@ -16,8 +16,6 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
-      <BrandIntroSection />
-      <ProfessionalMembershipsSection />
       <CapabilitiesSection />
 
       {/* 3-Stage Specialist Roadmap: Exterior → Interior → Waterproofing */}
@@ -41,10 +39,12 @@ export default function HomePage() {
       />
       <WaterproofingSection />
 
-      <ProcessSection />
       <ProjectShowcaseSection initialCount={8} />
-      <ClientReferencesSection />
+      <ProcessSection />
+      <BrandIntroSection />
       <WhyChooseUsSection />
+      <ProfessionalMembershipsSection />
+      <ClientReferencesSection />
       <ContactSection />
     </>
   );
