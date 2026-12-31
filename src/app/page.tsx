@@ -8,6 +8,7 @@ import { PropertiesSection } from "@/components/home/PropertiesSection";
 import { AboutTeamSection } from "@/components/home/AboutTeamSection";
 import { MembershipsClientsSection } from "@/components/home/MembershipsClientsSection";
 import { TestimonialsSection } from "@/components/home/TestimonialsSection";
+import { ClientReferencesSection } from "@/components/home/ClientReferencesSection";
 import { ContactSection } from "@/components/home/ContactSection";
 
 /**
@@ -37,6 +38,7 @@ export default function HomePage() {
       <AboutTeamSection />
       <MembershipsClientsSection />
       <TestimonialsSection />
+      <ClientReferencesSection />
       <ContactSection />
     </>
   );

@@ -15,19 +15,19 @@ export const coreServicesCards: CoreServiceCard[] = [
     title: "Building Construction",
     description:
       "Residential, commercial, and industrial RCC framed structures with turnkey execution.",
-    image: "/images/platinum-3d/building-3-1.jpg",
-    imageAlt: "Building construction residential villa by HARISHH BUILD TECH",
+    image: "/images/projects/civil/rm-colony-dindigul.jpg",
+    imageAlt: "Completed residential building at RM Colony Dindigul by HARISHH BUILD TECH",
     href: "/services/building-construction",
   },
   {
-    id: "interior-design",
+    id: "structural-repair",
     number: "02",
-    title: "Interior Design",
+    title: "Structural Repair",
     description:
-      "Modular kitchens, living rooms, wardrobes, TV units, false ceilings, and finishing.",
-    image: "/images/projects/civil/living-room-vk-nagar.jpg",
-    imageAlt: "Interior design living room at VK Nagar by HARISHH BUILD TECH",
-    href: "/services/interior-works",
+      "Micro-concrete rehabilitation, carbon fibre reinforcement, grouting, and retrofitting.",
+    image: "/images/projects/waterproofing/structural-repair-micro-concrete.jpg",
+    imageAlt: "Micro-concrete structural repair work by HARISHH BUILD TECH",
+    href: "/services/structural-renovation",
   },
   {
     id: "waterproofing",
@@ -35,8 +35,8 @@ export const coreServicesCards: CoreServiceCard[] = [
     title: "Waterproofing",
     description:
       "Terrace, roof, sump, bathroom, and apartment seepage protection systems.",
-    image: "/images/projects/waterproofing/ssm-mill-hot-top-flooring.jpg",
-    imageAlt: "Specialist waterproofing and industrial flooring at SSM Mill",
+    image: "/images/projects/waterproofing/craftsman-rainwater-gutter-wp.jpg",
+    imageAlt: "Specialist rainwater gutter waterproofing work by HARISHH BUILD TECH",
     href: "/services/waterproofing",
   },
   {
@@ -50,14 +50,14 @@ export const coreServicesCards: CoreServiceCard[] = [
     href: "/services/exterior-works",
   },
   {
-    id: "structural-repair",
+    id: "interior-design",
     number: "05",
-    title: "Structural Repair",
+    title: "Interior Design",
     description:
-      "Micro-concrete rehabilitation, carbon fibre reinforcement, grouting, and retrofitting.",
-    image: "/images/projects/waterproofing/lmw-coimbatore-micro-concrete.jpg",
-    imageAlt: "Micro-concrete structural repair at LMW Coimbatore",
-    href: "/services/structural-renovation",
+      "Modular kitchens, living rooms, wardrobes, TV units, false ceilings, and finishing.",
+    image: "/images/posters/interior-poster.jpg",
+    imageAlt: "Illustrative luxury interior living room visualization by HARISHH BUILD TECH",
+    href: "/services/interior-works",
   },
   {
     id: "industrial-works",
@@ -65,8 +65,8 @@ export const coreServicesCards: CoreServiceCard[] = [
     title: "Industrial Works",
     description:
       "Factory floors, food-grade epoxy, hot-top screeds, warehouses, and plant maintenance.",
-    image: "/images/projects/waterproofing/craftsman-hot-top-arasur.jpg",
-    imageAlt: "Industrial hot-top flooring at Craftsman Automation Arasur",
+    image: "/images/projects/waterproofing/craftsman-automation-coimbatore.jpg",
+    imageAlt: "Industrial CNC bay flooring at Craftsman Automation Coimbatore",
     href: "/services/industrial-construction",
   },
 ];
@@ -143,8 +143,8 @@ export const constructionJourneyStages: JourneyStage[] = [
     subtitle: "Excavation & Footing Systems",
     description:
       "Precision excavation, PCC beds, steel reinforcement cages, and engineered footing execution.",
-    image: "/images/projects/waterproofing/lmw-coimbatore-micro-concrete.jpg",
-    imageAlt: "Reinforcement and structural concrete stage reference",
+    image: "/images/projects/waterproofing/craftsman-industrial-grout.jpg",
+    imageAlt: "Concrete slab and grouting foundation stage reference",
     statusNote: "Illustrative reference — same-project foundation photo pending",
     isPlaceholder: true,
   },
@@ -154,8 +154,8 @@ export const constructionJourneyStages: JourneyStage[] = [
     subtitle: "Columns, Beams & Slabs",
     description:
       "Stage-wise shuttering, reinforcement checks, concrete pouring, and curing supervision for structural integrity.",
-    image: "/images/projects/waterproofing/structural-repair-micro-concrete.jpg",
-    imageAlt: "RCC structural execution reference",
+    image: "/images/projects/waterproofing/carbon-fibre-reinforcement.jpg",
+    imageAlt: "RCC structural reinforcement reference",
     statusNote: "Illustrative reference — same-project RCC photo pending",
     isPlaceholder: true,
   },
@@ -176,8 +176,8 @@ export const constructionJourneyStages: JourneyStage[] = [
     subtitle: "Interiors, Waterproofing & Elevation",
     description:
       "Plastering, waterproofing coats, flooring, modular joinery, painting, lighting, and facade finishes.",
-    image: "/images/projects/civil/modular-kitchen-dindigul.jpg",
-    imageAlt: "Interior modular kitchen finishing work in Dindigul",
+    image: "/images/projects/civil/mengles-road-dindigul-1.jpg",
+    imageAlt: "Residential finishing elevation at Mengles Road, Dindigul",
     statusNote: "Approved HBT finishing photograph",
   },
   {
@@ -186,8 +186,8 @@ export const constructionJourneyStages: JourneyStage[] = [
     subtitle: "Inspection & Keys Delivered",
     description:
       "Final quality walkthrough covering structural finishes, plumbing, electrical, and waterproofing integrity.",
-    image: "/images/projects/civil/chettinayakanpatti-building.jpg",
-    imageAlt: "Completed residential handover at Chettinayakanpatti",
+    image: "/images/projects/civil/airport-nagar-dindigul.jpg",
+    imageAlt: "Completed residential handover at Airport Nagar, Dindigul",
     statusNote: "Completed HBT project photograph",
   },
 ];
@@ -332,14 +332,14 @@ export const waterproofingComparisonCases: WaterproofingComparisonCase[] = [
   {
     id: "terrace-wp-gutter",
     category: "Terrace Waterproofing",
-    title: "Terrace & Rainwater Gutter Waterproofing",
-    location: "Craftsman Automation",
-    problem: "Rainwater gutter ponding and potential seepage into working bays below.",
+    title: "Terrace & Industrial Surface Waterproofing",
+    location: "Craftsman Automation, Arasur",
+    problem: "Surface ponding and potential moisture seepage into working bays below.",
     treatment:
-      "Flexible elastomeric waterproofing barrier and joint/outlet sealing system.",
-    result: "Continuous moisture defense against monsoon overflow.",
-    afterImage: "/images/projects/waterproofing/craftsman-rainwater-gutter-wp.jpg",
-    afterAlt: "Rainwater gutter waterproofing at Craftsman Automation",
+      "Flexible protective waterproofing barrier and heavy-duty surface sealing system.",
+    result: "Continuous moisture defense against monsoon overflow and wear.",
+    afterImage: "/images/projects/waterproofing/craftsman-hot-top-arasur.jpg",
+    afterAlt: "Industrial surface protection at Craftsman Automation Arasur",
     isVerifiedPair: false,
   },
   {
@@ -362,8 +362,8 @@ export const waterproofingComparisonCases: WaterproofingComparisonCase[] = [
     problem: "Groundwater ingress or water loss through tank walls and floor joints.",
     treatment: "Food-safe internal crystalline coating and joint sealing.",
     result: "Before/after photographs awaiting client project approval.",
-    afterImage: "/images/projects/waterproofing/carbon-fibre-reinforcement.jpg",
-    afterAlt: "Illustrative structural sealing reference — sump pair pending",
+    afterImage: "/images/projects/waterproofing/ramraj-cottons-tiruppur.jpg",
+    afterAlt: "Illustrative industrial coating reference — sump pair pending",
     isVerifiedPair: false,
   },
 ];
