@@ -123,6 +123,7 @@ export const siteConfig: SiteConfig = {
     },
     { label: "Waterproofing", href: "/services/waterproofing" },
     { label: "Projects", href: "/projects" },
+    { label: "Properties", href: "/properties" },
     { label: "Contact", href: "/contact" },
   ],
 };

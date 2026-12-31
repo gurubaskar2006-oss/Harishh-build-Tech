@@ -61,6 +61,11 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
+                <Link href="/properties" className="hover:text-bronze">
+                  Properties
+                </Link>
+              </li>
+              <li>
                 <Link href="/contact" className="hover:text-bronze">
                   Contact
                 </Link>

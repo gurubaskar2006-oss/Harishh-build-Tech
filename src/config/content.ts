@@ -8,15 +8,14 @@ export const heroContent = {
   eyebrow: "HARISHH BUILD TECH — EST. 2001 • DINDIGUL, TAMIL NADU",
   headlineLine1: "FROM BLUEPRINT",
   headlineLine2: "TO REALITY.",
-  description:
-    "Building Strength. Delivering Trust. Civil engineering, residential & industrial construction, and specialist waterproofing across Tamil Nadu.",
+  description: "Construction  |  Interiors  |  Waterproofing",
   primaryCta: {
     label: "Explore Projects",
-    href: "/projects",
+    href: "/#signature-projects",
   },
   secondaryCta: {
-    label: "Discuss Your Project",
-    href: "/contact",
+    label: "Book Site Visit",
+    href: "/#contact",
   },
 };
 

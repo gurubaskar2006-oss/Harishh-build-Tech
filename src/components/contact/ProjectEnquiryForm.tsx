@@ -1,39 +1,42 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Check, Copy, Mail, MessageSquare } from "lucide-react";
+import { Check, Copy, Mail, MessageSquare, Phone } from "lucide-react";
 import {
   buildMailtoEnquiryUrl,
   buildWhatsAppEnquiryUrl,
+  contactConfig,
   formatEnquiryMessage,
   type EnquiryPayload,
 } from "@/config/contact";
 import { siteConfig } from "@/config/site";
 import { Button } from "@/components/ui/Button";
 
-const PROJECT_TYPES = [
-  "Building Construction (Residential / Commercial / Industrial)",
-  "Specialist Waterproofing & Flooring",
-  "Structural Repair & Retrofitting",
-  "Civil Infrastructure Works",
-  "Interior Works & Modular Kitchen",
-  "Exterior Works & Elevation",
+const SERVICE_OPTIONS = [
+  "Building Construction",
+  "Interior Design",
+  "Waterproofing",
+  "Exterior Works",
+  "Structural Repair",
+  "Industrial Works",
+  "Property Enquiry — SR HOMES (Plot No. 39)",
+  "Book Site Visit",
 ];
 
 export function ProjectEnquiryForm() {
   const [formData, setFormData] = useState<EnquiryPayload>({
     name: "",
-    email: "",
     phone: "",
-    projectType: PROJECT_TYPES[0],
     location: "",
-    description: "",
+    projectType: SERVICE_OPTIONS[0],
+    email: "",
   });
 
   const [validationError, setValidationError] = useState<string | null>(null);
   const [preparedEnquiry, setPreparedEnquiry] = useState<EnquiryPayload | null>(
     null
   );
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [copied, setCopied] = useState(false);
 
   const updateField = <K extends keyof EnquiryPayload>(
@@ -50,30 +53,32 @@ export function ProjectEnquiryForm() {
       setValidationError("Please enter your name.");
       return false;
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
-      setValidationError("Please enter a valid email address.");
-      return false;
-    }
     if (formData.phone.replace(/\D/g, "").length < 7) {
-      setValidationError("Please enter a valid contact phone number.");
+      setValidationError("Please enter a valid mobile number.");
       return false;
     }
     if (!formData.location.trim()) {
-      setValidationError("Please share the project city or site location.");
+      setValidationError("Please enter your site location.");
       return false;
     }
-    if (!formData.description.trim()) {
-      setValidationError("Please provide a brief description of your project.");
+    if (
+      formData.email?.trim() &&
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())
+    ) {
+      setValidationError("Please enter a valid email address or leave it blank.");
       return false;
     }
     setValidationError(null);
     return true;
   };
 
-  const handlePrepareEnquiry = (e: FormEvent) => {
+  const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
     if (!validate()) return;
+    setIsSubmitting(true);
     setPreparedEnquiry({ ...formData });
+    setTimeout(() => setIsSubmitting(false), 400);
   };
 
   const handleCopyBrief = async () => {
@@ -87,23 +92,27 @@ export function ProjectEnquiryForm() {
     }
   };
 
+  const directWhatsAppUrl = buildWhatsAppEnquiryUrl(
+    preparedEnquiry ?? formData
+  );
+
   return (
     <div className="glass-frosted glass-specular relative rounded-3xl p-6 text-soft-white sm:p-8 lg:p-10">
       <div className="border-b border-white/14 pb-4">
-        <div className="font-sans font-semibold text-[10px] tracking-[0.18em] uppercase text-bronze">
-          Project Enquiry Brief
+        <div className="font-sans text-[10px] font-semibold tracking-[0.18em] uppercase text-bronze">
+          Quick Enquiry
         </div>
         <h3 className="mt-1 font-display text-2xl text-soft-white sm:text-3xl">
-          Share Your Requirements
+          Book a Site Visit or Request a Callback
         </h3>
       </div>
 
-      <form onSubmit={handlePrepareEnquiry} noValidate className="mt-6 space-y-5">
+      <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
             <label
               htmlFor="enquiry-name"
-              className="block font-sans font-semibold text-[11px] tracking-[0.14em] uppercase text-ivory/85"
+              className="block font-sans text-[11px] font-semibold tracking-[0.14em] uppercase text-ivory/85"
             >
               Name *
             </label>
@@ -114,38 +123,17 @@ export function ProjectEnquiryForm() {
               required
               value={formData.name}
               onChange={(e) => updateField("name", e.target.value)}
-              placeholder="Your full name"
-              className="glass-input mt-2 w-full rounded-xl px-3.5 py-2.5 text-sm"
+              placeholder="Your name"
+              className="glass-input mt-2 w-full rounded-xl px-3.5 py-3 text-sm"
             />
           </div>
 
-          <div>
-            <label
-              htmlFor="enquiry-email"
-              className="block font-sans font-semibold text-[11px] tracking-[0.14em] uppercase text-ivory/85"
-            >
-              Email *
-            </label>
-            <input
-              id="enquiry-email"
-              name="email"
-              type="email"
-              required
-              value={formData.email}
-              onChange={(e) => updateField("email", e.target.value)}
-              placeholder="you@example.com"
-              className="glass-input mt-2 w-full rounded-xl px-3.5 py-2.5 text-sm"
-            />
-          </div>
-        </div>
-
-        <div className="grid gap-5 sm:grid-cols-2">
           <div>
             <label
               htmlFor="enquiry-phone"
-              className="block font-sans font-semibold text-[11px] tracking-[0.14em] uppercase text-ivory/85"
+              className="block font-sans text-[11px] font-semibold tracking-[0.14em] uppercase text-ivory/85"
             >
-              Phone *
+              Mobile Number *
             </label>
             <input
               id="enquiry-phone"
@@ -155,25 +143,46 @@ export function ProjectEnquiryForm() {
               value={formData.phone}
               onChange={(e) => updateField("phone", e.target.value)}
               placeholder="+91 98XXX XXXXX"
-              className="glass-input mt-2 w-full rounded-xl px-3.5 py-2.5 text-sm"
+              className="glass-input mt-2 w-full rounded-xl px-3.5 py-3 text-sm"
+            />
+          </div>
+        </div>
+
+        <div className="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label
+              htmlFor="enquiry-location"
+              className="block font-sans text-[11px] font-semibold tracking-[0.14em] uppercase text-ivory/85"
+            >
+              Site Location *
+            </label>
+            <input
+              id="enquiry-location"
+              name="location"
+              type="text"
+              required
+              value={formData.location}
+              onChange={(e) => updateField("location", e.target.value)}
+              placeholder="City or site area"
+              className="glass-input mt-2 w-full rounded-xl px-3.5 py-3 text-sm"
             />
           </div>
 
           <div>
             <label
               htmlFor="enquiry-type"
-              className="block font-sans font-semibold text-[11px] tracking-[0.14em] uppercase text-ivory/85"
+              className="block font-sans text-[11px] font-semibold tracking-[0.14em] uppercase text-ivory/85"
             >
-              Project Type *
+              Select Service *
             </label>
             <select
               id="enquiry-type"
               name="projectType"
               value={formData.projectType}
               onChange={(e) => updateField("projectType", e.target.value)}
-              className="glass-input mt-2 w-full rounded-xl px-3.5 py-2.5 text-sm"
+              className="glass-input mt-2 w-full rounded-xl px-3.5 py-3 text-sm"
             >
-              {PROJECT_TYPES.map((type) => (
+              {SERVICE_OPTIONS.map((type) => (
                 <option key={type} value={type}>
                   {type}
                 </option>
@@ -184,65 +193,80 @@ export function ProjectEnquiryForm() {
 
         <div>
           <label
-            htmlFor="enquiry-location"
-            className="block font-sans font-semibold text-[11px] tracking-[0.14em] uppercase text-ivory/85"
+            htmlFor="enquiry-email"
+            className="block font-sans text-[11px] font-semibold tracking-[0.14em] uppercase text-ivory/75"
           >
-            Site Location / City *
+            Email <span className="font-normal text-ivory/50">(Optional)</span>
           </label>
           <input
-            id="enquiry-location"
-            name="location"
-            type="text"
-            required
-            value={formData.location}
-            onChange={(e) => updateField("location", e.target.value)}
-            placeholder="Dindigul, Coimbatore, Tiruppur, or site location"
-            className="glass-input mt-2 w-full rounded-xl px-3.5 py-2.5 text-sm"
-          />
-        </div>
-
-        <div>
-          <label
-            htmlFor="enquiry-description"
-            className="block font-sans font-semibold text-[11px] tracking-[0.14em] uppercase text-ivory/85"
-          >
-            Project Description *
-          </label>
-          <textarea
-            id="enquiry-description"
-            name="description"
-            rows={4}
-            required
-            value={formData.description}
-            onChange={(e) => updateField("description", e.target.value)}
-            placeholder="Share your scope (construction, waterproofing, industrial flooring, interiors, or renovation) and site details."
-            className="glass-input mt-2 w-full rounded-xl px-3.5 py-2.5 text-sm"
+            id="enquiry-email"
+            name="email"
+            type="email"
+            value={formData.email ?? ""}
+            onChange={(e) => updateField("email", e.target.value)}
+            placeholder="you@example.com"
+            className="glass-input mt-2 w-full rounded-xl px-3.5 py-3 text-sm"
           />
         </div>
 
         {validationError ? (
           <p
             role="alert"
-            className="rounded-xl border border-bronze/50 bg-navy/60 px-3.5 py-2.5 text-xs font-medium text-ivory"
+            className="rounded-xl border border-bronze/50 bg-navy/70 px-3.5 py-2.5 text-xs font-medium text-ivory"
           >
             {validationError}
           </p>
         ) : null}
 
-        <Button type="submit" variant="primary-light" size="lg" className="w-full">
-          Prepare Enquiry &amp; Choose Send Channel
-        </Button>
+        {/* Primary Action Strip: Send Enquiry | WhatsApp | Call Now */}
+        <div className="grid gap-3 pt-1 sm:grid-cols-3">
+          <Button
+            type="submit"
+            variant="bronze"
+            size="md"
+            disabled={isSubmitting}
+            className="w-full"
+          >
+            <span>{isSubmitting ? "Preparing..." : "Send Enquiry"}</span>
+          </Button>
+          <Button
+            href={directWhatsAppUrl}
+            external
+            variant="glass-dark"
+            size="md"
+            className="w-full"
+          >
+            <MessageSquare className="h-4 w-4 text-bronze" aria-hidden="true" />
+            <span>WhatsApp</span>
+          </Button>
+          <Button
+            href={contactConfig.phoneHref}
+            variant="glass-dark"
+            size="md"
+            className="w-full"
+          >
+            <Phone className="h-4 w-4 text-bronze" aria-hidden="true" />
+            <span>Call Now</span>
+          </Button>
+        </div>
+
+        <p className="text-[11px] leading-relaxed text-ivory/60">
+          Privacy notice: Your enquiry details are prepared solely for direct
+          communication with {siteConfig.brandName} via WhatsApp, email, or
+          phone. No data is stored on third-party servers.
+        </p>
       </form>
 
-      {/* Honest Direct Dispatch Options */}
+      {/* Honest Direct Dispatch Confirmation */}
       {preparedEnquiry ? (
-        <div className="glass-subtle mt-6 rounded-2xl p-5">
-          <div className="font-sans font-semibold text-[11px] tracking-[0.16em] uppercase text-bronze">
-            Enquiry Brief Ready — Send to {siteConfig.brandName}
+        <div className="glass-subtle mt-6 rounded-2xl border border-bronze/35 p-5">
+          <div className="font-sans text-[11px] font-semibold tracking-[0.16em] uppercase text-bronze">
+            Enquiry Ready — Choose Send Channel
           </div>
           <p className="mt-1.5 text-xs leading-relaxed text-ivory/85">
-            Your project brief is validated and formatted. Choose WhatsApp or Email
-            below to dispatch it directly to our Dindigul office.
+            Your brief is validated and formatted. Tap WhatsApp or Email below
+            to dispatch it directly to {contactConfig.phoneDisplay} (Dindigul,
+            Tamil Nadu).
           </p>
 
           <div className="mt-4 flex flex-wrap gap-3">
@@ -253,7 +277,7 @@ export function ProjectEnquiryForm() {
               size="sm"
             >
               <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Send via WhatsApp</span>
+              <span>Dispatch via WhatsApp</span>
             </Button>
 
             <Button
@@ -262,10 +286,15 @@ export function ProjectEnquiryForm() {
               size="sm"
             >
               <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Send via Email</span>
+              <span>Dispatch via Email</span>
             </Button>
 
-            <Button type="button" onClick={handleCopyBrief} variant="glass-dark" size="sm">
+            <Button
+              type="button"
+              onClick={handleCopyBrief}
+              variant="glass-dark"
+              size="sm"
+            >
               {copied ? (
                 <>
                   <Check className="h-3.5 w-3.5 text-bronze" aria-hidden="true" />

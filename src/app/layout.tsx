@@ -9,6 +9,7 @@ import { siteConfig, SITE_URL } from "@/config/site";
 import { contactConfig } from "@/config/contact";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { FloatingContactActions } from "@/components/layout/FloatingContactActions";
 
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
@@ -138,6 +139,7 @@ export default function RootLayout({
           {children}
         </main>
         <SiteFooter />
+        <FloatingContactActions />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

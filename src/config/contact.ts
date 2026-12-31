@@ -27,25 +27,30 @@ export const contactConfig: ContactConfig = {
 
 export interface EnquiryPayload {
   name: string;
-  email: string;
+  email?: string;
   phone: string;
   projectType: string;
   location: string;
-  description: string;
+  description?: string;
 }
 
 export function formatEnquiryMessage(payload: EnquiryPayload): string {
-  return [
+  const lines = [
     `Hello ${siteConfig.brandName},`,
     "",
-    "I would like to discuss a project enquiry:",
+    "I would like to submit an enquiry:",
     `• Name: ${payload.name}`,
-    `• Email: ${payload.email}`,
-    `• Phone: ${payload.phone}`,
-    `• Project Type: ${payload.projectType}`,
-    `• Location: ${payload.location}`,
-    `• Project Brief: ${payload.description}`,
-  ].join("\n");
+    `• Mobile: ${payload.phone}`,
+    `• Site Location: ${payload.location}`,
+    `• Service / Interest: ${payload.projectType}`,
+  ];
+  if (payload.email?.trim()) {
+    lines.push(`• Email: ${payload.email.trim()}`);
+  }
+  if (payload.description?.trim()) {
+    lines.push(`• Details: ${payload.description.trim()}`);
+  }
+  return lines.join("\n");
 }
 
 export function buildWhatsAppEnquiryUrl(payload: EnquiryPayload): string {

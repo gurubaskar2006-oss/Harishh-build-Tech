@@ -34,11 +34,36 @@ export function Platinum3DViewer({
   const [viewMode, setViewMode] = useState<"3d" | "gallery">("3d");
   const [autoRotate, setAutoRotate] = useState<boolean>(true);
   const [activePhotoIndex, setActivePhotoIndex] = useState<number>(0);
+  const [isVisible, setIsVisible] = useState<boolean>(false);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [webglError, setWebglError] = useState<string | null>(null);
+  const viewerSectionRef = useRef<HTMLDivElement>(null);
 
   const activeBuildingId = buildingId ?? selectedId;
   const building: Platinum3DBuilding =
     platinum3DBuildings.find((b) => b.id === activeBuildingId) ??
     platinum3DBuildings[0];
+
+  // Lazy-initialize heavy WebGL only when viewer nears the viewport
+  useEffect(() => {
+    const node = viewerSectionRef.current;
+    if (!node || isVisible) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setIsVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "400px 0px" }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [isVisible]);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -56,13 +81,29 @@ export function Platinum3DViewer({
   }, [autoRotate]);
 
   useEffect(() => {
-    if (viewMode !== "3d") return;
+    if (viewMode !== "3d" || !isVisible) return;
     const container = mountRef.current;
     if (!container) return;
 
     let disposed = false;
+    setIsLoading(true);
+    setWebglError(null);
+
     const width = container.clientWidth || 960;
     const height = container.clientHeight || 520;
+
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        powerPreference: "high-performance",
+      });
+    } catch {
+      setWebglError("Interactive 3D view is unavailable on this device. Showing elevation renders instead.");
+      setIsLoading(false);
+      setViewMode("gallery");
+      return;
+    }
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color("#161a1f");
@@ -72,10 +113,6 @@ export function Platinum3DViewer({
     camera.position.set(7.6, 4.4, 8.2);
     cameraRef.current = camera;
 
-    const renderer = new THREE.WebGLRenderer({
-      antialias: true,
-      powerPreference: "high-performance",
-    });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
     renderer.shadowMap.enabled = true;
@@ -200,6 +237,7 @@ export function Platinum3DViewer({
           });
           modelRoot = loaded;
           scene.add(loaded);
+          setIsLoading(false);
         },
         undefined,
         () => {
@@ -208,6 +246,7 @@ export function Platinum3DViewer({
           fallback.position.y = 0.12;
           modelRoot = fallback;
           scene.add(fallback);
+          setIsLoading(false);
         }
       );
     } else {
@@ -215,6 +254,7 @@ export function Platinum3DViewer({
       archModel.position.y = 0.12;
       modelRoot = archModel;
       scene.add(archModel);
+      setIsLoading(false);
     }
 
     let rafId = 0;
@@ -269,7 +309,7 @@ export function Platinum3DViewer({
       container.innerHTML = "";
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeBuildingId, viewMode]);
+  }, [activeBuildingId, viewMode, isVisible]);
 
   const setPreset = (preset: CameraPreset) => {
     const cam = cameraRef.current;
@@ -288,7 +328,10 @@ export function Platinum3DViewer({
   };
 
   return (
-    <div className="overflow-hidden rounded-3xl border border-navy/15 bg-navy text-soft-white shadow-[0_24px_70px_rgba(16,24,32,0.16)]">
+    <div
+      ref={viewerSectionRef}
+      className="overflow-hidden rounded-3xl border border-navy/15 bg-navy text-soft-white shadow-[0_24px_70px_rgba(16,24,32,0.16)]"
+    >
       {/* Header Bar */}
       <div className="flex flex-col justify-between gap-4 border-b border-white/12 px-6 py-4 sm:flex-row sm:items-center lg:px-8">
         <div>
@@ -336,6 +379,21 @@ export function Platinum3DViewer({
             className="h-[420px] w-full cursor-grab active:cursor-grabbing sm:h-[540px]"
             aria-label={`Interactive 360-degree 3D architectural model of ${building.title}`}
           />
+
+          {isLoading ? (
+            <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center bg-navy/80 backdrop-blur-sm">
+              <div className="h-9 w-9 animate-spin rounded-full border-2 border-bronze/30 border-t-bronze" />
+              <span className="mt-3 font-sans text-xs font-medium tracking-[0.1em] uppercase text-ivory/80">
+                Loading 3D Model...
+              </span>
+            </div>
+          ) : null}
+
+          {webglError ? (
+            <div className="absolute inset-x-4 top-14 z-20 rounded-xl border border-bronze/40 bg-navy/90 px-4 py-2.5 text-xs text-ivory">
+              {webglError}
+            </div>
+          ) : null}
 
           <div className="pointer-events-none absolute inset-x-4 bottom-4 flex flex-wrap items-center justify-between gap-3">
             <div className="glass-dark pointer-events-auto inline-flex flex-wrap items-center gap-1.5 rounded-xl p-1.5">

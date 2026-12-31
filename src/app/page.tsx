@@ -1,50 +1,42 @@
 import { HeroSection } from "@/components/home/HeroSection";
-import { BrandIntroSection } from "@/components/home/BrandIntroSection";
-import { ProfessionalMembershipsSection } from "@/components/home/ProfessionalMembershipsSection";
-import { CapabilitiesSection } from "@/components/home/CapabilitiesSection";
-import { ExteriorWorksSection } from "@/components/home/ExteriorWorksSection";
-import { InteriorWorksSection } from "@/components/home/InteriorWorksSection";
-import { WaterproofingSection } from "@/components/home/WaterproofingSection";
-import { RoadmapConnector } from "@/components/home/RoadmapConnector";
-import { ProcessSection } from "@/components/home/ProcessSection";
-import { ProjectShowcaseSection } from "@/components/home/ProjectShowcaseSection";
-import { ClientReferencesSection } from "@/components/home/ClientReferencesSection";
-import { WhyChooseUsSection } from "@/components/home/WhyChooseUsSection";
+import { CoreServicesSection } from "@/components/home/CoreServicesSection";
+import { SignatureProjectsSection } from "@/components/home/SignatureProjectsSection";
+import { ConstructionJourneySection } from "@/components/home/ConstructionJourneySection";
+import { InteriorGallerySection } from "@/components/home/InteriorGallerySection";
+import { WaterproofingBeforeAfterSection } from "@/components/home/WaterproofingBeforeAfterSection";
+import { PropertiesSection } from "@/components/home/PropertiesSection";
+import { AboutTeamSection } from "@/components/home/AboutTeamSection";
+import { MembershipsClientsSection } from "@/components/home/MembershipsClientsSection";
+import { TestimonialsSection } from "@/components/home/TestimonialsSection";
 import { ContactSection } from "@/components/home/ContactSection";
 
+/**
+ * Mandatory Final Homepage Section Order (HBT_Website_Visual_Layout.pdf — Page 4):
+ * 01. Main Hero Banner — Blueprint to Reality
+ * 02. Our Core Services
+ * 03. Our Signature Projects — Silver / Gold / Platinum
+ * 04. Construction Journey — Foundation to Handover
+ * 05. Interior Design Gallery
+ * 06. Specialist Waterproofing — Before & After
+ * 07. Properties for Sale
+ * 08. About Us & Engineering Team
+ * 09. Professional Memberships & Corporate Clients
+ * 10. Customer Testimonials
+ * 11. Contact & Quick Enquiry
+ */
 export default function HomePage() {
   return (
     <>
       <HeroSection />
-      <BrandIntroSection />
-      <ProfessionalMembershipsSection />
-      <CapabilitiesSection />
-
-      {/* 3-Stage Specialist Roadmap: Exterior → Interior → Waterproofing */}
-      <ExteriorWorksSection />
-      <RoadmapConnector
-        fromStep="01"
-        fromLabel="Exterior Works"
-        toStep="02"
-        toLabel="Interior Works"
-        direction="right"
-        theme="dark-to-light"
-      />
-      <InteriorWorksSection />
-      <RoadmapConnector
-        fromStep="02"
-        fromLabel="Interior Works"
-        toStep="03"
-        toLabel="Waterproofing"
-        direction="left"
-        theme="light-to-blueprint"
-      />
-      <WaterproofingSection />
-
-      <ProcessSection />
-      <ProjectShowcaseSection initialCount={8} />
-      <ClientReferencesSection />
-      <WhyChooseUsSection />
+      <CoreServicesSection />
+      <SignatureProjectsSection />
+      <ConstructionJourneySection />
+      <InteriorGallerySection />
+      <WaterproofingBeforeAfterSection />
+      <PropertiesSection />
+      <AboutTeamSection />
+      <MembershipsClientsSection />
+      <TestimonialsSection />
       <ContactSection />
     </>
   );
