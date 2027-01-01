@@ -70,7 +70,7 @@ export function SiteHeader() {
   return (
     <header className="pointer-events-none fixed inset-x-0 top-3 z-50 px-4 sm:top-4 sm:px-6 lg:px-8">
       <div
-        className="pointer-events-auto relative mx-auto flex h-16 max-w-7xl items-center justify-between overflow-visible rounded-2xl border px-4 transition-all duration-300 sm:px-6"
+        className="pointer-events-auto relative mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 overflow-visible rounded-2xl border px-3.5 transition-all duration-300 sm:h-16 sm:px-6"
         style={{
           backgroundColor: scrolled
             ? "rgba(14, 21, 29, 0.72)"
@@ -101,7 +101,7 @@ export function SiteHeader() {
         {/* Brand Logo (exact vector & typography from HBT LOGO v1) */}
         <Link
           href="/"
-          className="group inline-flex items-center focus-visible:outline-bronze"
+          className="group inline-flex min-w-0 shrink items-center focus-visible:outline-bronze"
           aria-label={`${siteConfig.brandName} Home`}
         >
           <img
@@ -109,7 +109,7 @@ export function SiteHeader() {
             alt="HARISHH BUILD TECH — Soumiya Construction"
             width={220}
             height={40}
-            className="h-9 w-auto object-contain transition-opacity group-hover:opacity-90 sm:h-10"
+            className="h-7 w-auto max-w-[185px] object-contain transition-opacity group-hover:opacity-90 sm:h-9 sm:max-w-[225px] lg:h-10 lg:max-w-none"
           />
         </Link>
 
@@ -211,12 +211,12 @@ export function SiteHeader() {
         </nav>
 
         {/* Desktop CTA + Mobile Menu Toggle */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex shrink-0 items-center gap-2.5">
           <Button
             href="/contact"
             variant="bronze"
             size="sm"
-            className="hidden sm:inline-flex"
+            className="hidden lg:inline-flex"
           >
             <span>Discuss Project</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -231,7 +231,7 @@ export function SiteHeader() {
             }
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/20 bg-white/8 text-soft-white transition-colors hover:border-bronze hover:bg-white/14 lg:hidden"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/8 text-soft-white transition-colors hover:border-bronze hover:bg-white/14 sm:h-10 sm:w-10 lg:hidden"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />

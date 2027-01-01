@@ -65,6 +65,12 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+.font-display {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-optical-sizing: auto;
+  font-feature-settings: "liga" 1, "kern" 1;
+}
+
 ::selection {
   background-color: #C49A62;
   color: #101820;

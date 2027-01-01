@@ -79,9 +79,9 @@ export function HeroSection() {
       {/* Editorial Hero Composition */}
       <div className="relative z-20 mx-auto flex w-full max-w-7xl flex-col justify-between gap-8 px-5 sm:px-8 lg:flex-row lg:items-end lg:px-12">
         <div className="max-w-2xl">
-          <h1 className="font-display text-5xl leading-[0.94] font-normal tracking-tight text-soft-white sm:text-6xl lg:text-7xl xl:text-8xl">
+          <h1 className="font-display text-[42px] leading-[1.02] font-normal tracking-[0.02em] text-soft-white sm:text-6xl lg:text-7xl xl:text-8xl">
             <span className="block">{heroContent.headlineLine1}</span>
-            <span className="mt-1 block italic text-ivory">
+            <span className="mt-1 block italic tracking-[0.015em] text-ivory">
               {heroContent.headlineLine2}
             </span>
           </h1>
