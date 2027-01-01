@@ -2,6 +2,7 @@
 
 import { Phone } from "lucide-react";
 import { contactConfig } from "@/config/contact";
+import { trackEvent } from "@/lib/analytics";
 
 function WhatsAppIcon({ className }: { className?: string }) {
   return (
@@ -28,6 +29,7 @@ export function FloatingContactActions() {
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={() => trackEvent("whatsapp_click", { location: "floating_button" })}
         aria-label="Chat with HARISHH BUILD TECH on WhatsApp"
         className="group inline-flex h-12 items-center gap-2 rounded-full border border-white/25 bg-[#25D366] px-3.5 text-white shadow-[0_10px_28px_rgba(4,10,16,0.34)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1ebe5d] sm:px-4"
       >
@@ -39,6 +41,7 @@ export function FloatingContactActions() {
 
       <a
         href={contactConfig.phoneHref}
+        onClick={() => trackEvent("call_now_click", { location: "floating_button" })}
         aria-label={`Call HARISHH BUILD TECH at ${contactConfig.phoneDisplay}`}
         className="group inline-flex h-12 items-center gap-2 rounded-full border border-bronze/50 bg-navy px-3.5 text-soft-white shadow-[0_10px_28px_rgba(4,10,16,0.38)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-blueprint hover:text-bronze sm:px-4"
       >

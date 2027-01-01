@@ -4,6 +4,17 @@ export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") ||
   "https://www.harishhbuildtech.in";
 
+/**
+ * Only production deployments may be indexed by search engines.
+ * Preview/branch deployments automatically emit noindex headers & directives
+ * to prevent duplicate-content indexing across Vercel URLs.
+ */
+export const IS_PRODUCTION_INDEXABLE =
+  process.env.VERCEL_ENV === "production" ||
+  process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true";
+
+export const OG_IMAGE_PATH = "/og-image.png";
+
 export const SEQUENCES: Record<"hero" | "exterior" | "interior", SequenceAsset> = {
   hero: {
     id: "hero",
@@ -58,7 +69,7 @@ export const siteConfig: SiteConfig = {
     "HARISHH BUILD TECH is a civil engineering, building construction, and specialist waterproofing company based in Dindigul, Tamil Nadu, established in 2001 with over 20 years of experience across residential, commercial, and industrial projects.",
   establishedYear: 2001,
   baiMembership: "Long-term member of the Builders Association of India (BAI)",
-  logoPath: "/icon.svg",
+  logoPath: "/favicon.svg",
   domain: SITE_URL,
   unconfirmedDomains: {
     civilProfile: "www.harishhbuildtech.in",

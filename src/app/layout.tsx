@@ -1,15 +1,21 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import {
   Cormorant_Garamond,
   JetBrains_Mono,
   Plus_Jakarta_Sans,
 } from "next/font/google";
 import "./globals.css";
-import { siteConfig, SITE_URL } from "@/config/site";
-import { contactConfig } from "@/config/contact";
+import {
+  IS_PRODUCTION_INDEXABLE,
+  OG_IMAGE_PATH,
+  siteConfig,
+  SITE_URL,
+} from "@/config/site";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { FloatingContactActions } from "@/components/layout/FloatingContactActions";
+import { buildRootJsonLd } from "@/lib/seo/structuredData";
 
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
@@ -33,41 +39,88 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+const bingVerification = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION;
+const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+
+export const viewport: Viewport = {
+  themeColor: "#101820",
+  width: "device-width",
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  applicationName: siteConfig.brandName,
   title: {
-    default: `${siteConfig.brandName} | ${siteConfig.tagline}`,
-    template: `%s`,
+    default: "Construction Company in Dindigul | Harishh Build Tech",
+    template: "%s | Harishh Build Tech",
   },
-  description: siteConfig.description,
+  description:
+    "Harishh Build Tech & Soumiya Constructions provides residential and commercial construction, interior design, structural repair and waterproofing services in Dindigul, Tamil Nadu.",
   alternates: {
     canonical: "/",
+  },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon-96x96.png", type: "image/png", sizes: "96x96" },
+    ],
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
+    shortcut: ["/favicon.ico"],
   },
   openGraph: {
     type: "website",
     locale: "en_IN",
     url: SITE_URL,
     siteName: siteConfig.brandName,
-    title: `${siteConfig.brandName} | ${siteConfig.tagline}`,
-    description: siteConfig.description,
+    title: "Construction Company in Dindigul | Harishh Build Tech",
+    description:
+      "Harishh Build Tech & Soumiya Constructions provides residential and commercial construction, interior design, structural repair and waterproofing services in Dindigul, Tamil Nadu.",
     images: [
       {
-        url: "/images/projects/civil/chettinayakanpatti-building.jpg",
-        width: 1374,
-        height: 863,
-        alt: `${siteConfig.brandName} — Civil Engineering, Construction & Waterproofing`,
+        url: OG_IMAGE_PATH,
+        width: 1200,
+        height: 630,
+        alt: "HARISHH BUILD TECH & Soumiya Constructions — Construction, Interiors & Waterproofing in Dindigul, Tamil Nadu",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.brandName} | ${siteConfig.tagline}`,
-    description: siteConfig.description,
-    images: ["/images/projects/civil/chettinayakanpatti-building.jpg"],
+    title: "Construction Company in Dindigul | Harishh Build Tech",
+    description:
+      "Harishh Build Tech & Soumiya Constructions provides residential and commercial construction, interior design, structural repair and waterproofing services in Dindigul, Tamil Nadu.",
+    images: [OG_IMAGE_PATH],
   },
-  robots: {
-    index: true,
-    follow: true,
+  robots: IS_PRODUCTION_INDEXABLE
+    ? {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+          "max-video-preview": -1,
+        },
+      }
+    : {
+        index: false,
+        follow: false,
+        noarchive: true,
+        googleBot: {
+          index: false,
+          follow: false,
+          noarchive: true,
+        },
+      },
+  verification: {
+    ...(googleVerification ? { google: googleVerification } : {}),
+    ...(bingVerification ? { other: { "msvalidate.01": bingVerification } } : {}),
   },
 };
 
@@ -76,50 +129,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const organizationJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: siteConfig.brandName,
-    url: SITE_URL,
-    foundingDate: "2001",
-    description: siteConfig.description,
-    telephone: contactConfig.phoneDisplay,
-    email: contactConfig.email,
-    memberOf: {
-      "@type": "Organization",
-      name: "Builders Association of India (BAI)",
-    },
-  };
-
-  const localBusinessJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    name: siteConfig.brandName,
-    url: SITE_URL,
-    telephone: contactConfig.phoneDisplay,
-    email: contactConfig.email,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "No. 7A, MP Illam, Near Venkateshwara Lodge, Head Post Office Road",
-      addressLocality: "Dindigul",
-      postalCode: "624001",
-      addressRegion: "Tamil Nadu",
-      addressCountry: "IN",
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: 10.3615405,
-      longitude: 77.9813041,
-    },
-  };
-
-  const websiteJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: siteConfig.brandName,
-    url: SITE_URL,
-    description: siteConfig.description,
-  };
+  const rootJsonLd = buildRootJsonLd();
 
   return (
     <html
@@ -143,13 +153,23 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify([
-              organizationJsonLd,
-              localBusinessJsonLd,
-              websiteJsonLd,
-            ]),
+            __html: JSON.stringify(rootJsonLd),
           }}
         />
+        {gaMeasurementId && IS_PRODUCTION_INDEXABLE ? (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
+              strategy="afterInteractive"
+            />
+            <Script id="ga4-init" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${gaMeasurementId}', { anonymize_ip: true });`}
+            </Script>
+          </>
+        ) : null}
       </body>
     </html>
   );

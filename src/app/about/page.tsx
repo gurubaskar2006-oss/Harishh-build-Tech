@@ -10,15 +10,23 @@ import {
 } from "@/config/content";
 import { ClientReferencesSection } from "@/components/home/ClientReferencesSection";
 import { ProfessionalMembershipsSection } from "@/components/home/ProfessionalMembershipsSection";
+import { FaqSection } from "@/components/ui/FaqSection";
+import { generalConstructionFaqs } from "@/config/faq";
+import { buildBreadcrumbJsonLd } from "@/lib/seo/structuredData";
 
 export const metadata: Metadata = {
-  title: "About | HARISHH BUILD TECH",
+  title: "About Us — Civil Engineers & Builders in Dindigul",
   description:
-    "Established in 2001 in Dindigul, Tamil Nadu, HARISHH BUILD TECH delivers residential, commercial, and industrial construction alongside specialist waterproofing.",
+    "Established in 2001 in Dindigul, Tamil Nadu, Harishh Build Tech & Soumiya Constructions delivers residential, commercial, and industrial construction alongside specialist waterproofing.",
   alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", url: "/" },
+    { name: "About", url: "/about" },
+  ]);
+
   return (
     <>
       <PageBanner
@@ -128,6 +136,20 @@ export default function AboutPage() {
       </section>
 
       <ClientReferencesSection />
+
+      <FaqSection
+        eyebrow="Construction Guidance"
+        heading="Frequently Asked Questions"
+        items={generalConstructionFaqs}
+        theme="light"
+      />
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbJsonLd),
+        }}
+      />
     </>
   );
 }
