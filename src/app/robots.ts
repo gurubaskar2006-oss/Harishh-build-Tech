@@ -3,11 +3,14 @@ import { IS_PRODUCTION_INDEXABLE, SITE_URL } from "@/config/site";
 
 export default function robots(): MetadataRoute.Robots {
   if (!IS_PRODUCTION_INDEXABLE) {
+    // Allow crawlers to fetch preview pages so they can discover and obey
+    // the X-Robots-Tag: noindex header and <meta name="robots" content="noindex">.
+    // Omit sitemap and host so previews are never associated with production.
     return {
       rules: [
         {
           userAgent: "*",
-          disallow: "/",
+          allow: "/",
         },
       ],
     };
@@ -23,7 +26,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         // Documented search discovery crawlers for AI-powered search citations.
         // Model-training crawlers (e.g., GPTBot, CCBot) are intentionally not
-        // given separate expanded access pending business-owner confirmation.
+        // granted separate expanded access pending business-owner confirmation.
         userAgent: [
           "Googlebot",
           "Googlebot-Image",

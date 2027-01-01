@@ -2,7 +2,7 @@ import type { SequenceAsset, SiteConfig } from "@/types/architecture";
 
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") ||
-  "https://www.harishhbuildtech.in";
+  "https://harishhbuildtech.com";
 
 /**
  * Only production deployments may be indexed by search engines.
