@@ -18,11 +18,21 @@ export const contactConfig: ContactConfig = {
   googleMapsUrl:
     "https://www.google.com/maps/place/10%C2%B021'41.6%22N+77%C2%B058'52.7%22E/@10.3615405,77.9813041,17z/data=!3m1!4b1!4m4!3m3!8m2!3d10.3615405!4d77.9813041?entry=ttu",
   socialLinks: {
-    instagram: null,
+    instagram: "https://www.instagram.com/harishh_build_tech/",
     linkedin: null,
-    youtube: null,
+    youtube: "https://youtube.com/@harishhbuildtechsoumiyaconstru?si=9HgJGrMLzoRdjf23",
   },
   isPlaceholderConfig: false,
+};
+
+export const additionalContactNumbers = {
+  phoneDisplay: "+91 97877 43431",
+  phoneHref: "tel:+919787743431",
+  landlineDisplay: "0451 4069530",
+  landlineHref: "tel:04514069530",
+  facebookUrl: "https://www.facebook.com/share/1NSKnUxmBD/",
+  instagramUrl: "https://www.instagram.com/harishh_build_tech/",
+  youtubeUrl: "https://youtube.com/@harishhbuildtechsoumiyaconstru?si=9HgJGrMLzoRdjf23",
 };
 
 export interface EnquiryPayload {

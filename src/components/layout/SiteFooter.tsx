@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { contactConfig } from "@/config/contact";
+import { additionalContactNumbers, contactConfig } from "@/config/contact";
 import { primaryServicesData } from "@/config/services";
 import { Button } from "@/components/ui/Button";
 
@@ -33,7 +33,7 @@ export function SiteFooter() {
               </Button>
             </div>
 
-            {/* Official Brand Icons — Connect With Us */}
+            {/* Official Social Media Links — Connect With Us */}
             <div className="mt-6">
               <div className="font-sans text-[10px] font-semibold tracking-[0.18em] uppercase text-bronze">
                 Connect With Us
@@ -51,9 +51,10 @@ export function SiteFooter() {
                   </svg>
                 </a>
                 <a
-                  href="#contact"
-                  title="Instagram — official profile URL pending confirmation"
-                  aria-label="Instagram (official link pending confirmation)"
+                  href={additionalContactNumbers.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Follow @harishh_build_tech on Instagram"
                   className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/8 text-[#E4405F] transition-all hover:-translate-y-0.5 hover:border-[#E4405F]/60 hover:bg-white/14"
                 >
                   <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5" aria-hidden="true">
@@ -61,9 +62,10 @@ export function SiteFooter() {
                   </svg>
                 </a>
                 <a
-                  href="#contact"
-                  title="Facebook — official profile URL pending confirmation"
-                  aria-label="Facebook (official link pending confirmation)"
+                  href={additionalContactNumbers.facebookUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Follow HARISHH BUILD TECH on Facebook"
                   className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/8 text-[#1877F2] transition-all hover:-translate-y-0.5 hover:border-[#1877F2]/60 hover:bg-white/14"
                 >
                   <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5" aria-hidden="true">
@@ -71,33 +73,17 @@ export function SiteFooter() {
                   </svg>
                 </a>
                 <a
-                  href="#contact"
-                  title="YouTube — official channel URL pending confirmation"
-                  aria-label="YouTube (official link pending confirmation)"
+                  href={additionalContactNumbers.youtubeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Subscribe to HARISHH BUILD TECH on YouTube"
                   className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/8 text-[#FF0000] transition-all hover:-translate-y-0.5 hover:border-[#FF0000]/60 hover:bg-white/14"
                 >
                   <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5" aria-hidden="true">
                     <path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
                   </svg>
                 </a>
-                <a
-                  href={contactConfig.phoneHref}
-                  aria-label={`Call ${contactConfig.phoneDisplay}`}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/8 text-bronze transition-all hover:-translate-y-0.5 hover:border-bronze/60 hover:bg-white/14"
-                >
-                  <Phone className="h-4 w-4" aria-hidden="true" />
-                </a>
-                <a
-                  href={`mailto:${contactConfig.email}`}
-                  aria-label={`Email ${contactConfig.email}`}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/8 text-soft-white transition-all hover:-translate-y-0.5 hover:border-white/40 hover:bg-white/14"
-                >
-                  <Mail className="h-4 w-4" aria-hidden="true" />
-                </a>
               </div>
-              <p className="mt-2 text-[10px] leading-relaxed text-muted-grey/80">
-                Instagram, Facebook &amp; YouTube official URLs awaiting final client link.
-              </p>
             </div>
           </div>
 
@@ -170,8 +156,14 @@ export function SiteFooter() {
                   Phone / WhatsApp
                 </dt>
                 <dd className="mt-0.5">
-                  <a href={contactConfig.phoneHref} className="hover:text-bronze">
+                  <a href={contactConfig.phoneHref} className="block hover:text-bronze">
                     {contactConfig.phoneDisplay}
+                  </a>
+                  <a href={additionalContactNumbers.phoneHref} className="mt-0.5 block hover:text-bronze">
+                    Ph: {additionalContactNumbers.phoneDisplay}
+                  </a>
+                  <a href={additionalContactNumbers.landlineHref} className="mt-0.5 block text-ivory/75 hover:text-bronze">
+                    Landline: {additionalContactNumbers.landlineDisplay}
                   </a>
                 </dd>
               </div>

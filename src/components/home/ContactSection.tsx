@@ -1,6 +1,10 @@
 import { ExternalLink, Mail, MapPin, MessageSquare, Phone } from "lucide-react";
 import { contactSectionContent } from "@/config/content";
-import { buildWhatsAppEnquiryUrl, contactConfig } from "@/config/contact";
+import {
+  additionalContactNumbers,
+  buildWhatsAppEnquiryUrl,
+  contactConfig,
+} from "@/config/contact";
 import { siteConfig } from "@/config/site";
 import { ProjectEnquiryForm } from "@/components/contact/ProjectEnquiryForm";
 
@@ -38,13 +42,25 @@ export function ContactSection() {
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-bronze" aria-hidden="true" />
                 <div>
                   <div className="font-sans font-semibold text-[10px] tracking-[0.16em] uppercase text-muted-grey">
-                    Phone
+                    Phone &amp; Landline
                   </div>
                   <a
                     href={contactConfig.phoneHref}
-                    className="mt-1 inline-block text-sm font-medium text-soft-white hover:text-bronze"
+                    className="mt-1 block text-sm font-medium text-soft-white hover:text-bronze"
                   >
                     {contactConfig.phoneDisplay}
+                  </a>
+                  <a
+                    href={additionalContactNumbers.phoneHref}
+                    className="mt-0.5 block text-sm font-medium text-soft-white hover:text-bronze"
+                  >
+                    Ph: {additionalContactNumbers.phoneDisplay}
+                  </a>
+                  <a
+                    href={additionalContactNumbers.landlineHref}
+                    className="mt-0.5 block text-sm font-medium text-ivory/85 hover:text-bronze"
+                  >
+                    Landline: {additionalContactNumbers.landlineDisplay}
                   </a>
                 </div>
               </div>

@@ -186,10 +186,11 @@ export const constructionJourneyStages: JourneyStage[] = [
     title: "Handover",
     subtitle: "Inspection & Keys Delivered",
     description:
-      "Final quality walkthrough covering structural finishes, plumbing, electrical, and waterproofing integrity.",
-    image: "/images/projects/civil/airport-nagar-dindigul.jpg",
-    imageAlt: "Completed residential handover at Airport Nagar, Dindigul",
-    statusNote: "Completed HBT project photograph",
+      "Final quality walkthrough covering structural finishes, plumbing, electrical, and waterproofing integrity before handing over the keys.",
+    image: "/images/journey/05-finishing.jpg",
+    imageAlt: "Completed modern residence ready for final handover",
+    statusNote: "Same residence progression — ready for handover",
+    isPlaceholder: true,
   },
 ];
 
