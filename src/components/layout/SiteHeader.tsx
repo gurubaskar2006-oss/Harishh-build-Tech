@@ -212,15 +212,16 @@ export function SiteHeader() {
 
         {/* Desktop CTA + Mobile Menu Toggle */}
         <div className="flex shrink-0 items-center gap-2.5">
-          <Button
-            href="/contact"
-            variant="bronze"
-            size="sm"
-            className="hidden lg:inline-flex"
-          >
-            <span>Discuss Project</span>
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </Button>
+          <div className="hidden lg:flex">
+            <Button
+              href="/contact"
+              variant="bronze"
+              size="sm"
+            >
+              <span>Discuss Project</span>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Button>
+          </div>
 
           <button
             type="button"

@@ -14,15 +14,6 @@ gsap.registerPlugin(ScrollTrigger);
 export function HeroSection() {
   const pinRef = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState(0);
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 639px)");
-    const update = () => setIsMobile(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
 
   useEffect(() => {
     const pinEl = pinRef.current;
@@ -53,7 +44,7 @@ export function HeroSection() {
     <section aria-label="Hero — From Blueprint to Reality" className="relative w-full">
       <div
         ref={pinRef}
-        className="relative flex h-screen min-h-[660px] w-full flex-col justify-end overflow-hidden bg-navy pb-8 pt-24 text-soft-white sm:pb-12"
+        className="relative flex h-[100svh] min-h-[580px] w-full flex-col justify-end overflow-hidden bg-navy pb-10 pt-20 text-soft-white sm:h-screen sm:min-h-[660px] sm:pb-12 sm:pt-24"
       >
       {/* Full-bleed Scroll-Controlled Blueprint-to-Building Canvas */}
       <div className="absolute inset-0 z-0">
@@ -61,7 +52,7 @@ export function HeroSection() {
           sequence={SEQUENCES.hero}
           progress={progress}
           priority
-          fit={isMobile ? "contain" : "cover"}
+          fit="cover"
           className="h-full w-full"
         />
       </div>
@@ -69,7 +60,7 @@ export function HeroSection() {
       {/* Subtle directional scrim for typography legibility without hiding architecture */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-navy/90 via-navy/25 to-navy/45"
+        className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-navy/92 via-navy/30 to-navy/50"
       />
       <div
         aria-hidden="true"
@@ -78,19 +69,19 @@ export function HeroSection() {
 
       {/* Editorial Hero Composition */}
       <div className="relative z-20 mx-auto flex w-full max-w-7xl flex-col justify-between gap-8 px-5 sm:px-8 lg:flex-row lg:items-end lg:px-12">
-        <div className="max-w-2xl">
-          <h1 className="font-display text-[42px] leading-[1.02] font-normal tracking-[0.02em] text-soft-white sm:text-6xl lg:text-7xl xl:text-8xl">
+        <div className="max-w-2xl pr-12 sm:pr-0">
+          <h1 className="font-display text-[40px] leading-[1.02] font-normal tracking-[0.02em] text-soft-white sm:text-6xl lg:text-7xl xl:text-8xl">
             <span className="block">{heroContent.headlineLine1}</span>
             <span className="mt-1 block italic tracking-[0.015em] text-ivory">
               {heroContent.headlineLine2}
             </span>
           </h1>
 
-          <p className="mt-5 max-w-lg text-base leading-relaxed text-ivory/85 sm:text-lg">
+          <p className="mt-3.5 max-w-lg text-sm leading-relaxed text-ivory/85 sm:mt-5 sm:text-lg">
             {heroContent.description}
           </p>
 
-          <div className="mt-7 flex flex-wrap items-center gap-3.5">
+          <div className="mt-5 flex flex-wrap items-center gap-2.5 sm:mt-7 sm:gap-3.5">
             <Button href={heroContent.primaryCta.href} variant="primary-dark" size="lg">
               <span>{heroContent.primaryCta.label}</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
