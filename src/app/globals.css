@@ -47,9 +47,9 @@
   --color-soft-white: #F5F5F2;
   --color-muted-grey: #9CA7AE;
 
-  --font-display: var(--font-cormorant), Georgia, serif;
-  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-display: var(--font-cormorant, "Cormorant Garamond"), Georgia, serif;
+  --font-sans: var(--font-jakarta, "Plus Jakarta Sans"), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono, "JetBrains Mono"), ui-monospace, monospace;
 }
 
 html {
@@ -66,7 +66,7 @@ body {
 }
 
 .font-display {
-  font-family: var(--font-cormorant), Georgia, serif;
+  font-family: var(--font-cormorant, "Cormorant Garamond"), Georgia, serif;
   font-optical-sizing: auto;
   font-feature-settings: "liga" 1, "kern" 1;
 }
