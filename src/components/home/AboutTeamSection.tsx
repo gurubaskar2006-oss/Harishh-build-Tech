@@ -57,8 +57,8 @@ export function AboutTeamSection() {
             <div className="overflow-hidden rounded-3xl border border-navy/12 bg-navy p-2.5 shadow-[0_24px_60px_rgba(16,24,32,0.14)]">
               <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-navy">
                 <Image
-                  src="/images/projects/civil/shastri-nagar-dindigul.jpg"
-                  alt="Completed residential building at Shastri Nagar, Dindigul by HARISHH BUILD TECH"
+                  src="/images/projects/civil/oddanchatram-building.jpg"
+                  alt="Completed residential building at Oddanchatram by HARISHH BUILD TECH"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"

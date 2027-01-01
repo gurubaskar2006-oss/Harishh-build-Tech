@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { contactConfig } from "@/config/contact";
 import { primaryServicesData } from "@/config/services";
@@ -26,11 +26,46 @@ export function SiteFooter() {
             <div className="mt-3 font-sans font-semibold text-[10px] tracking-[0.14em] uppercase text-bronze/90">
               Est. {siteConfig.establishedYear} &bull; {siteConfig.baiMembership}
             </div>
-            <div className="mt-7">
+            <div className="mt-7 flex flex-wrap items-center gap-3">
               <Button href="/contact" variant="glass-dark" size="md">
                 <span>Start a Project Enquiry</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Button>
+            </div>
+
+            {/* Verified Connect With Us channels */}
+            <div className="mt-6">
+              <div className="font-sans text-[10px] font-semibold tracking-[0.18em] uppercase text-bronze">
+                Connect With Us
+              </div>
+              <div className="mt-2.5 flex flex-wrap items-center gap-2.5">
+                <a
+                  href={`https://wa.me/${contactConfig.whatsappNumber.replace(/\D/g, "")}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Connect on WhatsApp"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/8 text-[#25D366] transition-all hover:-translate-y-0.5 hover:border-[#25D366]/60 hover:bg-white/14"
+                >
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                </a>
+                <a
+                  href={contactConfig.phoneHref}
+                  aria-label={`Call ${contactConfig.phoneDisplay}`}
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/8 text-bronze transition-all hover:-translate-y-0.5 hover:border-bronze/60 hover:bg-white/14"
+                >
+                  <Phone className="h-4 w-4" aria-hidden="true" />
+                </a>
+                <a
+                  href={`mailto:${contactConfig.email}`}
+                  aria-label={`Email ${contactConfig.email}`}
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/8 text-soft-white transition-all hover:-translate-y-0.5 hover:border-white/40 hover:bg-white/14"
+                >
+                  <Mail className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </div>
+              <p className="mt-2 text-[10px] leading-relaxed text-muted-grey/80">
+                Instagram, Facebook, YouTube &amp; LinkedIn links pending official client confirmation.
+              </p>
             </div>
           </div>
 

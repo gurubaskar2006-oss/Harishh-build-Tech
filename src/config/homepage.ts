@@ -84,13 +84,13 @@ export interface SignatureProjectCard {
 export const signatureProjects: SignatureProjectCard[] = [
   {
     tier: "SILVER",
-    title: "Residential Building — Chettinayakanpatti",
-    location: "Chettinayakanpatti, Dindigul",
+    title: "Shastri Nagar Residence",
+    location: "Shastri Nagar, Dindigul",
     summary:
-      "Quality RCC residential construction built for durability and everyday comfort.",
-    image: "/images/projects/civil/chettinayakanpatti-building.jpg",
-    imageAlt: "Silver tier residential building at Chettinayakanpatti",
-    href: "/projects/chettinayakanpatti-building",
+      "Textured stone facade residence with recessed exterior lighting and custom compound gate.",
+    image: "/images/projects/civil/shastri-nagar-dindigul.jpg",
+    imageAlt: "Silver tier residential building at Shastri Nagar, Dindigul",
+    href: "/projects/shastri-nagar-dindigul",
   },
   {
     tier: "GOLD",
@@ -369,13 +369,29 @@ export const waterproofingComparisonCases: WaterproofingComparisonCase[] = [
 ];
 
 export const corporateClientsList = [
-  { name: "LMW", fullName: "LMW Group of Companies", location: "Coimbatore" },
-  { name: "PSG", fullName: "PSG IMSR & TECH", location: "Coimbatore" },
-  { name: "Ramraj Cottons", fullName: "Ramraj Cottons", location: "Tiruppur" },
+  {
+    name: "LMW",
+    fullName: "LMW Group of Companies",
+    location: "Coimbatore",
+    logo: "/images/clients/lmw.png",
+  },
+  {
+    name: "PSG",
+    fullName: "PSG IMSR & TECH",
+    location: "Coimbatore",
+    logo: "/images/clients/psg-imsr.svg",
+  },
+  {
+    name: "Ramraj Cottons",
+    fullName: "Ramraj Cottons",
+    location: "Tiruppur",
+    logo: "/images/clients/ramraj.png",
+  },
   {
     name: "Craftsman Automation",
     fullName: "Craftsman Automation Ltd.",
     location: "Coimbatore",
+    logo: "/images/clients/craftsman.png",
   },
 ];
 
