@@ -67,7 +67,11 @@ function ClientSequence({ isDuplicate = false }: { isDuplicate?: boolean }) {
                   alt={isDuplicate || isExtraCycle ? "" : client.fullName}
                   loading="lazy"
                   decoding="async"
-                  className={styles.clientLogo}
+                  className={`${styles.clientLogo} ${
+                    client.name === "Ramraj Cottons"
+                      ? styles.clientLogoColor
+                      : styles.clientLogoInvert
+                  }`}
                 />
               </div>
               <div className="text-center">

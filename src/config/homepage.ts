@@ -132,9 +132,9 @@ export const constructionJourneyStages: JourneyStage[] = [
     subtitle: "Drawings & Site Assessment",
     description:
       "Architectural layouts, soil checks, structural coordination, and project scheduling before ground work begins.",
-    image: "/images/architectural/hero-blueprint-still.jpg",
-    imageAlt: "Architectural blueprint elevation planning illustration",
-    statusNote: "Illustrative visual — single-project photo pending client approval",
+    image: "/images/journey/01-planning.jpg",
+    imageAlt: "Engineers reviewing architectural floor plan blueprint on site",
+    statusNote: "Illustrative visual — replace with final project photo if required",
     isPlaceholder: true,
   },
   {
@@ -143,9 +143,9 @@ export const constructionJourneyStages: JourneyStage[] = [
     subtitle: "Excavation & Footing Systems",
     description:
       "Precision excavation, PCC beds, steel reinforcement cages, and engineered footing execution.",
-    image: "/images/projects/waterproofing/craftsman-industrial-grout.jpg",
-    imageAlt: "Concrete slab and grouting foundation stage reference",
-    statusNote: "Illustrative reference — same-project foundation photo pending",
+    image: "/images/journey/02-foundation.jpg",
+    imageAlt: "Foundation excavation with steel reinforcement footing cages",
+    statusNote: "Illustrative visual — replace with final project photo if required",
     isPlaceholder: true,
   },
   {
@@ -154,9 +154,9 @@ export const constructionJourneyStages: JourneyStage[] = [
     subtitle: "Columns, Beams & Slabs",
     description:
       "Stage-wise shuttering, reinforcement checks, concrete pouring, and curing supervision for structural integrity.",
-    image: "/images/projects/waterproofing/carbon-fibre-reinforcement.jpg",
-    imageAlt: "RCC structural reinforcement reference",
-    statusNote: "Illustrative reference — same-project RCC photo pending",
+    image: "/images/journey/03-rcc-structure.jpg",
+    imageAlt: "Two-storey RCC framed structure with slab shuttering and staircase",
+    statusNote: "Illustrative visual — replace with final project photo if required",
     isPlaceholder: true,
   },
   {
@@ -165,9 +165,9 @@ export const constructionJourneyStages: JourneyStage[] = [
     subtitle: "Masonry & Wall Alignment",
     description:
       "Accurate wall layout, lintels, window openings, and concealed service routing across all floors.",
-    image: "/images/architectural/exterior-elevation-still.jpg",
-    imageAlt: "Masonry and elevation grid placeholder — actual site photo pending",
-    statusNote: "Actual brickwork site photo requested from client",
+    image: "/images/journey/04-brickwork.jpg",
+    imageAlt: "Masonry blockwork rising across ground and first floors",
+    statusNote: "Illustrative visual — replace with final project photo if required",
     isPlaceholder: true,
   },
   {
@@ -176,9 +176,10 @@ export const constructionJourneyStages: JourneyStage[] = [
     subtitle: "Interiors, Waterproofing & Elevation",
     description:
       "Plastering, waterproofing coats, flooring, modular joinery, painting, lighting, and facade finishes.",
-    image: "/images/projects/civil/mengles-road-dindigul-1.jpg",
-    imageAlt: "Residential finishing elevation at Mengles Road, Dindigul",
-    statusNote: "Approved HBT finishing photograph",
+    image: "/images/journey/05-finishing.jpg",
+    imageAlt: "Completed modern residence exterior with timber soffit and lighting",
+    statusNote: "Illustrative visual — replace with final project photo if required",
+    isPlaceholder: true,
   },
   {
     number: "06",
